@@ -53,7 +53,6 @@
     <ID>MaxLineLength:CallActivity.kt$CallActivity$binding.callToggleMicrophone.contentDescription = getString(if (isMicrophoneOff) R.string.turn_microphone_on else R.string.turn_microphone_off)</ID>
     <ID>MaxLineLength:CallActivity.kt$CallActivity$bottom = binding.root.bottom - binding.callEnd.top + resources.getDimensionPixelSize(R.dimen.activity_margin)</ID>
     <ID>MaxLineLength:CallActivity.kt$CallActivity$private</ID>
-    <ID>MaxLineLength:CallActivity.kt$CallActivity$proximityWakeLock = powerManager.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "org.fossify.phone:wake_lock")</ID>
     <ID>MaxLineLength:CallActivity.kt$CallActivity$startArrowAnimation(callLeftArrow, initialLeftArrowX, initialLeftArrowScaleX, initialLeftArrowScaleY, leftArrowTranslation)</ID>
     <ID>MaxLineLength:CallActivity.kt$CallActivity$startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)</ID>
     <ID>MaxLineLength:CallActivity.kt$CallActivity$toggleButtonColor(binding.callToggleSpeaker, enabled = route != AudioRoute.EARPIECE &amp;&amp; route != AudioRoute.WIRED_HEADSET)</ID>

@@ -1,4 +1,4 @@
-rootProject.name = "Phone"
+rootProject.name = "CallCanvas"
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -16,3 +16,10 @@ dependencyResolutionManagement {
     }
 }
 include(":app")
+
+// Patched copy of Fossify Commons, see third_party/fossify-commons/CALLCANVAS_PATCHES.md
+includeBuild("third_party/fossify-commons") {
+    dependencySubstitution {
+        substitute(module("org.fossify:commons")).using(project(":commons"))
+    }
+}

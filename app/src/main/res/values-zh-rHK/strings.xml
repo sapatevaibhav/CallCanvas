@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">電話</string>
     <string name="default_phone_app_prompt">請將此應用程式設為預設電話應用程式</string>
     <string name="allow_displaying_over_other_apps">請允許「在其他應用程式上層顯示」，以確保功能正常運作</string>
     <string name="could_not_access_contacts">無法存取您的聯絡人</string>
@@ -76,5 +75,5 @@
     <string name="faq_2_title">為甚麼緊急電話無法正常撥打？</string>
     <string name="faq_2_text">受系統限制所限，緊急電話只能透過系統內建的預設電話應用程式撥打。為確保緊急通話正常運作，請保持系統內建的電話應用程式處於已安裝及啟用狀態。</string>
     <string name="faq_3_title">為甚麼有部分聯絡人沒有顯示在應用程式中？</string>
-    <string name="faq_3_text">Fossify 電話只會顯示設有電話號碼的聯絡人；未儲存電話號碼的聯絡人不會顯示在應用程式中。</string>
+    <string name="faq_3_text">CallCanvas 只會顯示設有電話號碼的聯絡人；未儲存電話號碼的聯絡人不會顯示在應用程式中。</string>
 </resources>

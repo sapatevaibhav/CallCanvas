@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- CallCanvas brand. Deep Purple 700 is in the Commons colour and icon palettes so the pickers stay in sync. -->
+    <color name="color_primary">@color/md_deep_purple_700</color>
+    <color name="color_primary_dark" tools:ignore="UnusedResources">@color/md_deep_purple_200_dark</color>
     <color name="ripple_foreground">#33FFFFFF</color>
     <color name="color_missed_call">@color/md_red_500_dark</color>
     <color name="color_outgoing_call">@color/md_green_600</color>

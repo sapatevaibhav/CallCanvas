@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Phone</string>
     <string name="default_phone_app_prompt">Please make this app the default Phone app</string>
     <string name="allow_displaying_over_other_apps">Please allow displaying over other apps for reliable behaviour</string>
 
@@ -84,15 +83,28 @@
     <string name="import_call_history">Import call history</string>
     <string name="calling_accounts">Calling accounts</string>
 
+    <!-- About -->
+    <string name="about_description">A phone app where you design how each incoming call looks.</string>
+    <string name="about_based_on_title">Based on Fossify Phone</string>
+    <string name="about_based_on_text">CallCanvas is a modified version of Fossify Phone and the Fossify Commons library, which continue Simple Dialer by Simple Mobile Tools. Calling, contacts and call history come from these projects and their contributors. The changes made for CallCanvas are listed in NOTICE.md in the source code.</string>
+    <string name="about_fossify_phone_source">Fossify Phone source code</string>
+    <string name="about_simple_dialer_source">Simple Dialer, the original project</string>
+    <string name="about_licences_title">Licences</string>
+    <string name="about_app_licence">CallCanvas licence</string>
+    <string name="about_gpl_v3">GNU General Public License v3.0</string>
+    <string name="about_goeist_font">Goeist font</string>
+    <string name="about_ofl">SIL Open Font License 1.1</string>
+    <string name="about_apache_2">Apache License 2.0</string>
+
     <!-- FAQ -->
     <string name="faq_1_title">I hear incoming calls, but the screen doesn\'t turn on. What can I do?</string>
     <string name="faq_1_text">Such issues can have many device and system specific reasons, hard to say in general. You should look around in your device settings and make sure that the app is allowed to pop up when in background and allow displaying over other apps.</string>
     <string name="faq_2_title">Why emergency calls don\'t work properly?</string>
     <string name="faq_2_text">Due to system restrictions, emergency calls can only be made through your system\'s default dialer or phone app. To ensure emergency calls work properly, you need to keep the system app installed and enabled.</string>
     <string name="faq_3_title">Why are some of my contacts missing from the app?</string>
-    <string name="faq_3_text">Fossify Phone only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
+    <string name="faq_3_text">CallCanvas only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
     <!--
         Haven't found some strings? There's more at
-        https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
+        third_party/fossify-commons/commons/src/main/res
     -->
 </resources>
