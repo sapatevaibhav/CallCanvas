@@ -3,6 +3,7 @@ package org.fossify.phone.services
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.InCallService
+import com.ekaai.callcanvas.call.IncomingDesignLoader
 import org.fossify.commons.extensions.canUseFullScreenIntent
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.helpers.PERMISSION_POST_NOTIFICATIONS
@@ -49,6 +50,11 @@ class CallService : InCallService() {
             else -> true
         }
 
+        // CallCanvas: start resolving the caller's custom design while the call UI is being launched.
+        if (isIncoming) {
+            IncomingDesignLoader.preload(this, call)
+        }
+
         callNotificationManager.setupNotification(lowPriority)
         if (
             lowPriority
@@ -68,6 +74,7 @@ class CallService : InCallService() {
     override fun onCallRemoved(call: Call) {
         super.onCallRemoved(call)
         call.unregisterCallback(callListener)
+        IncomingDesignLoader.forget(call)
         val wasPrimaryCall = call == CallManager.getPrimaryCall()
         CallManager.onCallRemoved(call)
         if (CallManager.getPhoneState() == NoCall) {

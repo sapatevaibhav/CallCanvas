@@ -18,6 +18,7 @@ import androidx.viewpager.widget.ViewPager
 import com.ekaai.callcanvas.about.AboutActivity
 import com.google.android.material.snackbar.Snackbar
 import me.grantland.widget.AutofitHelper
+import com.ekaai.callcanvas.library.DesignLibraryActivity
 import org.fossify.commons.dialogs.ChangeViewTypeDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
@@ -227,6 +228,7 @@ class MainActivity : SimpleActivity() {
                     R.id.create_new_contact -> launchCreateNewContactIntent()
                     R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
                     R.id.filter -> showFilterDialog()
+                    R.id.call_screens -> startActivity(DesignLibraryActivity.intent(this@MainActivity))
                     R.id.settings -> launchSettings()
                     R.id.change_view_type -> changeViewType()
                     R.id.column_count -> changeColumnCount()

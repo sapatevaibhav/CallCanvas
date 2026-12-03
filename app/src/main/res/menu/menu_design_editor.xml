@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/editor_undo"
+        android:icon="@drawable/ic_undo_vector"
+        android:title="@string/cc_undo"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/editor_redo"
+        android:icon="@drawable/ic_redo_vector"
+        android:title="@string/cc_redo"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/editor_preview"
+        android:icon="@drawable/ic_play_vector"
+        android:title="@string/cc_preview"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/editor_save"
+        android:icon="@drawable/ic_check_vector"
+        android:title="@string/cc_save"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/editor_rename"
+        android:title="@string/cc_rename"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_paste"
+        android:title="@string/cc_paste"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_layers"
+        android:title="@string/cc_layers"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_device"
+        android:title="@string/cc_preview_size"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_safe_area"
+        android:checkable="true"
+        android:checked="true"
+        android:title="@string/cc_show_safe_area"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_reset_zoom"
+        android:title="@string/cc_reset_zoom"
+        app:showAsAction="never" />
+</menu>

@@ -33,8 +33,20 @@ CallCanvas is distributed under the GNU General Public License v3.0, the same li
   [`third_party/fossify-commons/CALLCANVAS_PATCHES.md`](third_party/fossify-commons/CALLCANVAS_PATCHES.md).
 - Added an instrumented test for font fallback.
 
+### 2026-12-04: M2 to M5, call screen designer
+
+- New design engine, Room database (`callcanvas.db`), visual editor, design library, built-in presets, asset storage
+  and contact-specific incoming call screens, all in `com.ekaai.callcanvas`.
+- Small, commented changes to original files: `CallActivity` and `activity_call.xml` (custom incoming screen shown
+  over the original UI), `CallService` (design preloading), `MainActivity` and `menu.xml` (Call screens entry),
+  `ContactsAdapter` and `cab_contacts.xml` (Custom call screen action).
+- Presets are original designs inspired by common Android call screen patterns. They do not reproduce any vendor's
+  interface.
+
 ## Third-party assets
 
 - Goeist font by Aniket Pawar (Shadcn Labs), derived from Geist by Vercel and basement.studio. SIL Open Font
   License 1.1. See [`third_party/goeist-font`](third_party/goeist-font).
+- Interface icons and stickers (`cc_ic_*`, `cc_sticker_*` drawables) use path data from Google's Material Icons and
+  Material Design Icons, Apache License 2.0.
 - Library licences are listed in the app under About > Third-party licences.

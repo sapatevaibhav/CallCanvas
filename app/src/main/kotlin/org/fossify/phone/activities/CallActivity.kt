@@ -37,6 +37,7 @@ import org.fossify.phone.extensions.*
 import org.fossify.phone.helpers.*
 import org.fossify.phone.models.AudioRoute
 import org.fossify.phone.models.CallContact
+import com.ekaai.callcanvas.call.CustomIncomingScreen
 import kotlin.math.max
 import kotlin.math.min
 
@@ -65,6 +66,11 @@ class CallActivity : SimpleActivity() {
     private var dialpadHeight = 0f
 
     private var audioRouteChooserDialog: DynamicBottomSheetChooserDialog? = null
+
+    // CallCanvas: contact-specific incoming call design shown over the conventional UI.
+    private val customIncomingScreen by lazy {
+        CustomIncomingScreen(this, binding.customIncomingHolder, listOf(binding.callHolder), ::acceptCall, ::endCall)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -693,6 +699,17 @@ class CallActivity : SimpleActivity() {
         }
 
         updateCallAudioState(CallManager.getCallAudioRoute())
+        updateCustomIncomingScreen(phoneState)
+    }
+
+    // CallCanvas: only a single ringing call gets the custom design. Call waiting and conferences keep the
+    // conventional UI, which already handles them.
+    private fun updateCustomIncomingScreen(phoneState: PhoneState) {
+        if (!isCallEnded && phoneState is SingleCall && phoneState.call.getStateCompat() == Call.STATE_RINGING) {
+            customIncomingScreen.onRinging(phoneState.call)
+        } else {
+            customIncomingScreen.hide()
+        }
     }
 
     private fun updateCallOnHoldState(call: Call?) {

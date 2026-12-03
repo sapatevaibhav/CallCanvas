@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.bumptech.glide.Glide
+import com.ekaai.callcanvas.library.DesignLibraryActivity
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.databinding.ItemContactWithoutNumberBinding
 import org.fossify.commons.databinding.ItemContactWithoutNumberGridBinding
@@ -94,6 +95,7 @@ class ContactsAdapter(
             findItem(R.id.cab_create_shortcut).title = activity.getString(R.string.create_shortcut)
             findItem(R.id.cab_create_shortcut).isVisible = isOneItemSelected && isOreoPlus()
             findItem(R.id.cab_view_details).isVisible = isOneItemSelected
+            findItem(R.id.cab_custom_call_screen).isVisible = isOneItemSelected
             findItem(R.id.cab_block_unblock_contact).isVisible = isOneItemSelected && isNougatPlus()
             getCabBlockContactTitle { title ->
                 findItem(R.id.cab_block_unblock_contact).title = title
@@ -114,6 +116,7 @@ class ContactsAdapter(
             R.id.cab_delete -> askConfirmDelete()
             R.id.cab_send_sms -> sendSMS()
             R.id.cab_view_details -> viewContactDetails()
+            R.id.cab_custom_call_screen -> openCustomCallScreen()
             R.id.cab_create_shortcut -> createShortcut()
             R.id.cab_select_all -> selectAll()
         }
@@ -257,6 +260,13 @@ class ContactsAdapter(
 
         val recipient = TextUtils.join(";", numbers)
         activity.launchSendSMSIntent(recipient)
+    }
+
+    // CallCanvas: per-contact incoming call design.
+    private fun openCustomCallScreen() {
+        val contact = getSelectedItems().firstOrNull() ?: return
+        activity.startActivity(DesignLibraryActivity.forContact(activity, contact))
+        finishActMode()
     }
 
     private fun viewContactDetails() {

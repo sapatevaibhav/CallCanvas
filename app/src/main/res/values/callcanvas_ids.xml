@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="cc_load_key" type="id" />
+    <item name="cc_element" type="id" />
+    <item name="cc_card_frame" type="id" />
+    <item name="cc_card_title" type="id" />
+    <item name="cc_card_subtitle" type="id" />
+</resources>
