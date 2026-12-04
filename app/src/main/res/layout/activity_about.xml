@@ -195,6 +195,24 @@
                 android:text="@string/frequently_asked_questions"
                 android:textSize="@dimen/normal_text_size" />
 
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/about_report_issue"
+                style="@style/SettingsHolderTextViewOneLinerStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_report_issue"
+                android:textSize="@dimen/normal_text_size" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/about_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:paddingTop="@dimen/bigger_margin"
+                android:paddingBottom="@dimen/bigger_margin"
+                android:text="@string/about_developed_by"
+                android:textSize="@dimen/small_text_size" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

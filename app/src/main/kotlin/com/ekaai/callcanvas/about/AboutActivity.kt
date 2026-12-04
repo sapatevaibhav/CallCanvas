@@ -1,13 +1,23 @@
 package com.ekaai.callcanvas.about
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.view.View
 import org.fossify.commons.activities.FAQActivity
 import org.fossify.commons.activities.LicenseActivity
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.launchViewIntent
 import org.fossify.commons.extensions.setupDialogStuff
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.APP_FAQ
@@ -44,6 +54,7 @@ class AboutActivity : SimpleActivity() {
             aboutLibphonenumberLicence.setOnClickListener { launchViewIntent(LIBPHONENUMBER_URL) }
             aboutThirdPartyLicences.setOnClickListener { launchThirdPartyLicences() }
             aboutFaq.setOnClickListener { launchFaq() }
+            aboutReportIssue.setOnClickListener { reportIssue() }
         }
     }
 
@@ -53,6 +64,52 @@ class AboutActivity : SimpleActivity() {
         updateTextColors(binding.aboutHolder)
         arrayOf(binding.aboutBasedOnLabel, binding.aboutLicencesLabel).forEach {
             it.setTextColor(getProperPrimaryColor())
+        }
+        setupFooter()
+    }
+
+    private fun setupFooter() {
+        val fullText = getString(R.string.about_developed_by)
+        val spannable = SpannableString(fullText)
+        val start = fullText.indexOf(EKAAI_DOMAIN)
+        if (start >= 0) {
+            val linkColor = getProperPrimaryColor()
+            val span = object : ClickableSpan() {
+                override fun onClick(widget: View) = launchViewIntent(EKAAI_URL)
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = linkColor
+                    ds.isUnderlineText = true
+                }
+            }
+            spannable.setSpan(span, start, start + EKAAI_DOMAIN.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        binding.aboutFooter.apply {
+            text = spannable
+            movementMethod = LinkMovementMethod.getInstance()
+            highlightColor = android.graphics.Color.TRANSPARENT
+        }
+    }
+
+    private fun reportIssue() {
+        val subject = "CallCanvas Issue Report (v${BuildConfig.VERSION_NAME})"
+        val body = buildString {
+            appendLine("App: CallCanvas ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
+            appendLine("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
+            appendLine()
+            appendLine("Describe the issue:")
+        }
+        val mailtoUri = Uri.parse(
+            "mailto:$SUPPORT_EMAIL?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}",
+        )
+        val intent = Intent(Intent.ACTION_SENDTO, mailtoUri).apply {
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            putExtra(Intent.EXTRA_TEXT, body)
+        }
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            toast(org.fossify.commons.R.string.no_app_found)
         }
     }
 
@@ -108,5 +165,8 @@ class AboutActivity : SimpleActivity() {
         private const val SIMPLE_DIALER_URL = "https://github.com/SimpleMobileTools/Simple-Dialer"
         private const val GPL_V3_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
         private const val LIBPHONENUMBER_URL = "https://github.com/google/libphonenumber"
+        private const val SUPPORT_EMAIL = "contact@ekaai.tech"
+        private const val EKAAI_DOMAIN = "ekaai.tech"
+        private const val EKAAI_URL = "https://ekaai.tech"
     }
 }

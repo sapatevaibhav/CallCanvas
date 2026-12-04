@@ -95,6 +95,8 @@
     <string name="about_goeist_font">Goeist font</string>
     <string name="about_ofl">SIL Open Font License 1.1</string>
     <string name="about_apache_2">Apache License 2.0</string>
+    <string name="about_report_issue">Report an issue</string>
+    <string name="about_developed_by">©️ Developed by ekaai.tech</string>
 
     <!-- FAQ -->
     <string name="faq_1_title">I hear incoming calls, but the screen doesn\'t turn on. What can I do?</string>

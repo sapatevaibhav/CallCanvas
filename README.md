@@ -1,6 +1,6 @@
 # CallCanvas
 
-<img alt="CallCanvas icon" src="graphics/icon.webp" width="120" />
+<img alt="CallCanvas icon" src="graphics/icon.png" width="120" />
 
 CallCanvas is an Android phone app where you design how each incoming call looks. It aims to be a dependable
 everyday dialer first, with a visual editor for incoming call screens that you can assign to individual contacts.

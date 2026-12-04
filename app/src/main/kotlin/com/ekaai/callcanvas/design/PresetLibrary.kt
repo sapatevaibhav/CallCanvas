@@ -83,42 +83,46 @@ object PresetLibrary {
     private fun slide() = DesignDocument(
         id = SLIDE,
         name = "Slide",
-        background = Background.Gradient(listOf(0xFF41295A.toInt(), 0xFF2F0743.toInt()), angle = 120f),
+        background = Background.Gradient(
+            listOf(0xFF1B1464.toInt(), 0xFF3D1C5A.toInt(), 0xFF160C28.toInt()),
+            angle = 135f,
+        ),
         elements = listOf(
             el(
-                "glow",
-                square(0.85f, 0.12f, 0.7f),
-                ElementContent.Shape(ShapeKind.OVAL, fillColor = 0x33E040FB),
-                opacity = 0.9f,
+                "status",
+                Frame(0.08f, 0.09f, 0.84f, 0.03f),
+                ElementContent.Text("INCOMING CALL", text(0.036f, 0xA6FFFFFF.toInt(), 500, spacing = 0.12f)),
             ),
             el(
                 "photo",
-                Frame(0.08f, 0.12f, 0.84f, 0.36f),
-                ElementContent.ContactPhoto(PhotoShape.ROUNDED, cornerRadius = 0.12f),
+                square(0.5f, 0.27f, 0.42f),
+                ElementContent.ContactPhoto(
+                    PhotoShape.ROUNDED,
+                    cornerRadius = 0.22f,
+                    borderColor = 0x55FFFFFF,
+                    borderWidth = 0.025f,
+                    placeholderColor = 0xFF5B3CC4.toInt(),
+                ),
             ),
             el(
                 "name",
-                Frame(0.08f, 0.52f, 0.84f, 0.07f),
-                ElementContent.CallerName(text(0.09f, weight = 700, align = TextAlign.START)),
+                Frame(0.08f, 0.41f, 0.84f, 0.065f),
+                ElementContent.CallerName(text(0.082f, weight = 600)),
             ),
             el(
                 "number",
-                Frame(0.08f, 0.595f, 0.84f, 0.035f),
-                ElementContent.PhoneNumber(text(0.045f, 0xCCFFFFFF.toInt(), align = TextAlign.START)),
+                Frame(0.1f, 0.48f, 0.8f, 0.035f),
+                ElementContent.PhoneNumber(text(0.044f, 0xCCFFFFFF.toInt())),
             ),
             el(
-                "sparkle",
-                square(0.86f, 0.55f, 0.1f),
-                ElementContent.Sticker(builtInId = "sparkle", tint = 0xFFFFD54F.toInt()),
-            ),
-            el(
-                "hint", Frame(0.08f, 0.76f, 0.84f, 0.03f),
-                ElementContent.Text("Swipe right to answer, left to decline", text(0.036f, 0xAAFFFFFF.toInt())),
+                "hint",
+                Frame(0.08f, 0.77f, 0.84f, 0.03f),
+                ElementContent.Text("Swipe right to answer \u2022 left to decline", text(0.035f, 0x99FFFFFF.toInt())),
             ),
             el(
                 "swipe",
-                Frame(0.08f, 0.81f, 0.84f, 0.08f),
-                ElementContent.SwipeControl(SwipeOrientation.HORIZONTAL, trackColor = 0x29FFFFFF),
+                Frame(0.08f, 0.815f, 0.84f, 0.082f),
+                ElementContent.SwipeControl(SwipeOrientation.HORIZONTAL, trackColor = 0x2EFFFFFF),
             ),
         ),
     )
@@ -126,32 +130,50 @@ object PresetLibrary {
     private fun rise() = DesignDocument(
         id = RISE,
         name = "Rise",
-        background = Background.Gradient(listOf(0xFF0B3D3A.toInt(), 0xFF02111B.toInt()), angle = 90f, radial = true),
+        background = Background.Gradient(
+            listOf(0xFF0D4F4B.toInt(), 0xFF07272B.toInt(), 0xFF020B10.toInt()),
+            angle = 90f,
+            radial = true,
+        ),
         elements = listOf(
             el(
+                "status",
+                Frame(0.1f, 0.085f, 0.8f, 0.035f),
+                ElementContent.Text("Incoming call", text(0.04f, 0xA6A7F3D0.toInt(), 500, spacing = 0.05f)),
+            ),
+            el(
                 "ring",
-                square(0.5f, 0.24f, 0.62f),
+                square(0.5f, 0.245f, 0.48f),
                 ElementContent.Shape(
                     ShapeKind.OVAL,
                     fillColor = 0x00000000,
-                    strokeColor = 0x4D64FFDA,
-                    strokeWidth = 0.02f,
+                    strokeColor = 0x4564FFDA,
+                    strokeWidth = 0.018f,
                 ),
             ),
-            el("photo", square(0.5f, 0.24f, 0.48f), ElementContent.ContactPhoto()),
-            el("name", Frame(0.06f, 0.4f, 0.88f, 0.065f), ElementContent.CallerName(text(0.085f, weight = 600))),
+            el(
+                "photo",
+                square(0.5f, 0.245f, 0.37f),
+                ElementContent.ContactPhoto(
+                    borderColor = 0x7064FFDA,
+                    borderWidth = 0.022f,
+                    placeholderColor = 0xFF136F63.toInt(),
+                ),
+            ),
+            el("name", Frame(0.06f, 0.39f, 0.88f, 0.065f), ElementContent.CallerName(text(0.082f, weight = 600))),
             el(
                 "number",
-                Frame(0.1f, 0.47f, 0.8f, 0.035f),
-                ElementContent.PhoneNumber(text(0.045f, 0xB3FFFFFF.toInt())),
+                Frame(0.1f, 0.46f, 0.8f, 0.035f),
+                ElementContent.PhoneNumber(text(0.044f, 0xB8FFFFFF.toInt())),
             ),
             el(
                 "swipe",
-                Frame.centered(0.5f, 0.76f, 0.24f, 0.3f),
-                ElementContent.SwipeControl(SwipeOrientation.VERTICAL, trackColor = 0x1FFFFFFF),
+                Frame.centered(0.5f, 0.735f, 0.19f, 0.27f),
+                ElementContent.SwipeControl(SwipeOrientation.VERTICAL, trackColor = 0x26FFFFFF),
             ),
             el(
-                "hint", Frame(0.1f, 0.93f, 0.8f, 0.028f),
+                "hint",
+                Frame(0.1f, 0.90f, 0.8f, 0.03f),
                 ElementContent.Text("Swipe up to answer, down to decline", text(0.034f, 0x99FFFFFF.toInt())),
             ),
         ),
@@ -206,51 +228,63 @@ object PresetLibrary {
     private fun stack() = DesignDocument(
         id = STACK,
         name = "Stack",
-        background = Background.Gradient(listOf(0xFFFF5F6D.toInt(), 0xFFFFC371.toInt()), angle = 135f),
+        background = Background.Gradient(
+            listOf(0xFFC33764.toInt(), 0xFF7C2258.toInt(), 0xFF2B1B4D.toInt()),
+            angle = 145f,
+        ),
         elements = listOf(
-            el("blob1", square(0.95f, 0.3f, 0.8f), ElementContent.Shape(ShapeKind.OVAL, fillColor = 0x26FFFFFF)),
-            el("blob2", square(0.05f, 0.55f, 0.5f), ElementContent.Shape(ShapeKind.OVAL, fillColor = 0x1AFFFFFF)),
             el(
-                "photo",
-                square(0.24f, 0.17f, 0.32f),
-                ElementContent.ContactPhoto(
-                    PhotoShape.ROUNDED,
-                    cornerRadius = 0.25f,
-                    borderColor = WHITE,
-                    borderWidth = 0.04f,
+                "card",
+                Frame(0.06f, 0.12f, 0.88f, 0.46f),
+                ElementContent.Shape(
+                    ShapeKind.ROUNDED_RECT,
+                    fillColor = 0x1AFFFFFF,
+                    strokeColor = 0x33FFFFFF,
+                    strokeWidth = 0.004f,
+                    cornerRadius = 0.08f,
                 ),
             ),
-            el("heart", square(0.4f, 0.11f, 0.09f), ElementContent.Sticker(builtInId = "heart")),
+            el(
+                "photo",
+                square(0.5f, 0.255f, 0.34f),
+                ElementContent.ContactPhoto(
+                    PhotoShape.ROUNDED,
+                    cornerRadius = 0.24f,
+                    borderColor = 0xAAFFFFFF.toInt(),
+                    borderWidth = 0.03f,
+                    placeholderColor = 0xFF9C275B.toInt(),
+                ),
+            ),
             el(
                 "label",
-                Frame(0.08f, 0.5f, 0.84f, 0.03f),
-                ElementContent.Text("CALLING YOU", text(0.036f, 0xCCFFFFFF.toInt(), 600, TextAlign.START, 0.15f)),
+                Frame(0.1f, 0.375f, 0.8f, 0.03f),
+                ElementContent.Text("CALLING YOU", text(0.035f, 0xCCFFFFFF.toInt(), 600, spacing = 0.14f)),
             ),
             el(
                 "name",
-                Frame(0.08f, 0.535f, 0.84f, 0.09f),
-                ElementContent.CallerName(text(0.11f, weight = 700, align = TextAlign.START)),
+                Frame(0.1f, 0.415f, 0.8f, 0.075f),
+                ElementContent.CallerName(text(0.088f, weight = 700)),
             ),
             el(
                 "number",
-                Frame(0.08f, 0.63f, 0.84f, 0.035f),
-                ElementContent.PhoneNumber(text(0.045f, 0xE6FFFFFF.toInt(), align = TextAlign.START)),
+                Frame(0.1f, 0.495f, 0.8f, 0.035f),
+                ElementContent.PhoneNumber(text(0.044f, 0xE6FFFFFF.toInt())),
             ),
             el(
-                "reject", Frame(0.08f, 0.76f, 0.84f, 0.075f),
+                "reject", Frame(0.08f, 0.745f, 0.84f, 0.078f),
                 ElementContent.CallButton(
                     CallAction.REJECT,
                     ButtonStyle(
                         ButtonShape.PILL,
-                        backgroundColor = 0x33000000,
+                        backgroundColor = 0x2EFFFFFF,
                         icon = IconIds.CALL_END,
                         label = "Decline",
-                        borderColor = 0x80FFFFFF.toInt(),
+                        borderColor = 0x66FFFFFF,
                     ),
                 ),
             ),
             el(
-                "answer", Frame(0.08f, 0.85f, 0.84f, 0.075f),
+                "answer", Frame(0.08f, 0.84f, 0.84f, 0.078f),
                 ElementContent.CallButton(
                     CallAction.ANSWER,
                     ButtonStyle(
@@ -260,6 +294,7 @@ object PresetLibrary {
                         icon = IconIds.CALL,
                         label = "Answer",
                         labelColor = 0xFF1B1B1B.toInt(),
+                        pulse = true,
                     ),
                 ),
             ),

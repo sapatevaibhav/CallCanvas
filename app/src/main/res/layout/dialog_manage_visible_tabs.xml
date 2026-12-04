@@ -14,12 +14,12 @@
         android:paddingEnd="@dimen/activity_margin">
 
         <org.fossify.commons.views.MyAppCompatCheckbox
-            android:id="@+id/manage_visible_tabs_contacts"
+            android:id="@+id/manage_visible_tabs_call_history"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/activity_margin"
             android:paddingBottom="@dimen/activity_margin"
-            android:text="@string/contacts_tab" />
+            android:text="@string/call_history_tab" />
 
         <org.fossify.commons.views.MyAppCompatCheckbox
             android:id="@+id/manage_visible_tabs_favorites"
@@ -30,12 +30,20 @@
             android:text="@string/favorites" />
 
         <org.fossify.commons.views.MyAppCompatCheckbox
-            android:id="@+id/manage_visible_tabs_call_history"
+            android:id="@+id/manage_visible_tabs_contacts"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/activity_margin"
             android:paddingBottom="@dimen/activity_margin"
-            android:text="@string/call_history_tab" />
+            android:text="@string/contacts_tab" />
+
+        <org.fossify.commons.views.MyAppCompatCheckbox
+            android:id="@+id/manage_visible_tabs_call_screens"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/activity_margin"
+            android:paddingBottom="@dimen/activity_margin"
+            android:text="@string/cc_screens_tab" />
 
     </LinearLayout>
 </ScrollView>

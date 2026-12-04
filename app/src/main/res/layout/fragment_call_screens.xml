@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.fossify.phone.fragments.CallScreensFragment xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/call_screens_fragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/call_screens_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="@dimen/recyclerview_fab_padding" />
+
+</org.fossify.phone.fragments.CallScreensFragment>
