@@ -61,6 +61,34 @@ class AssetRepositoryTest {
         return Uri.fromFile(file)
     }
 
+    private fun webpUri(width: Int, height: Int, transparent: Boolean = true): Uri {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).apply {
+            eraseColor(if (transparent) Color.TRANSPARENT else Color.BLUE)
+            setPixel(0, 0, Color.RED)
+        }
+        val file = File(context.cacheDir, "test-${System.nanoTime()}.webp")
+        val format = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            Bitmap.CompressFormat.WEBP_LOSSLESS
+        } else {
+            @Suppress("DEPRECATION")
+            Bitmap.CompressFormat.WEBP
+        }
+        FileOutputStream(file).use { bitmap.compress(format, 100, it) }
+        created += file
+        return Uri.fromFile(file)
+    }
+
+    private fun jpgUri(width: Int, height: Int): Uri {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).apply {
+            eraseColor(Color.BLUE)
+            setPixel(0, 0, Color.RED)
+        }
+        val file = File(context.cacheDir, "test-${System.nanoTime()}.jpg")
+        FileOutputStream(file).use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+        created += file
+        return Uri.fromFile(file)
+    }
+
     private fun gifUri(): Uri {
         // Smallest valid 1x1 GIF.
         val bytes = byteArrayOf(
@@ -86,6 +114,33 @@ class AssetRepositoryTest {
         val decoded = BitmapFactory.decodeFile(file.path)
         assertTrue(decoded.hasAlpha())
         assertEquals(Color.TRANSPARENT, decoded.getPixel(10, 10))
+    }
+
+    @Test
+    fun importsStaticWebpIntoManagedStorage() {
+        val asset = assets.import(webpUri(40, 20), AssetKind.STICKER)
+        val file = assets.file(asset)
+        assertTrue(file.exists())
+        assertTrue(file.name.endsWith(".webp"))
+        assertEquals("image/webp", asset.mimeType)
+        assertEquals(40, asset.width)
+        assertEquals(20, asset.height)
+        assertFalse(asset.animated)
+        val decoded = BitmapFactory.decodeFile(file.path)
+        assertTrue(decoded.hasAlpha())
+        assertEquals(Color.TRANSPARENT, decoded.getPixel(10, 10))
+    }
+
+    @Test
+    fun importsJpegAsCompactJpeg() {
+        val asset = assets.import(jpgUri(60, 40), AssetKind.IMAGE)
+        val file = assets.file(asset)
+        assertTrue(file.exists())
+        assertTrue(file.name.endsWith(".jpg"))
+        assertEquals("image/jpeg", asset.mimeType)
+        assertEquals(60, asset.width)
+        assertEquals(40, asset.height)
+        assertFalse(asset.animated)
     }
 
     @Test

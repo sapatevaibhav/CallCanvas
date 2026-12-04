@@ -114,18 +114,6 @@ class EditorStateTest {
     }
 
     @Test
-    fun copyPasteCreatesIndependentCopies() {
-        val s = state()
-        assertFalse(s.canPaste)
-        s.copy("r")
-        val first = s.paste()!!
-        val second = s.paste()!!
-        assertNotEquals(first.id, second.id)
-        assertEquals(4, s.document.elements.size)
-        assertEquals(second.id, s.selectedId)
-    }
-
-    @Test
     fun layerOrdering() {
         val s = state()
         val shape = factory.shape(ShapeKind.RECT)

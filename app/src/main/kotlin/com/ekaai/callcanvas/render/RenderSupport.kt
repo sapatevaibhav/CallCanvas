@@ -9,6 +9,7 @@ import com.ekaai.callcanvas.design.CallAction
 import com.ekaai.callcanvas.design.DesignDocument
 import com.ekaai.callcanvas.design.FontFamilyId
 import com.ekaai.callcanvas.design.IconIds
+import com.ekaai.callcanvas.design.PresetLibrary
 import org.fossify.phone.R
 import java.io.File
 
@@ -43,7 +44,15 @@ data class DynamicValues(
             .joinToString("") { it.first().uppercase() }
 
     companion object {
-        val SAMPLE = DynamicValues(callerName = "Alex Morgan", phoneNumber = "+1 555 0100", numberLabel = "Mobile")
+        val SAMPLE = DynamicValues(callerName = "Aai 🫶", phoneNumber = "+1 555 0100", numberLabel = "Mobile")
+
+        fun sampleForPreset(presetId: String?): DynamicValues = when (presetId) {
+            PresetLibrary.SLIDE -> SAMPLE.copy(callerName = "Didi 🧟‍♀️🧙")
+            PresetLibrary.RISE -> SAMPLE.copy(callerName = "My world (dad)")
+            PresetLibrary.MINIMAL -> SAMPLE.copy(callerName = "Crush 💩🤡")
+            PresetLibrary.STACK -> SAMPLE.copy(callerName = "Anju❤️")
+            else -> SAMPLE
+        }
     }
 }
 

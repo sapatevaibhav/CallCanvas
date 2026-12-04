@@ -23,7 +23,6 @@ import com.ekaai.callcanvas.data.AssetEntity
 import com.ekaai.callcanvas.design.CallAction
 import com.ekaai.callcanvas.design.DesignElement
 import com.ekaai.callcanvas.design.ElementContent
-import com.ekaai.callcanvas.render.Stickers
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
@@ -227,51 +226,6 @@ class LayersSheet(private val activity: Activity, private val host: EditorHost) 
             reload()
             host.refresh(true)
         }
-    }
-}
-
-/** Grid of built-in stickers plus imported stickers and an import button. */
-class StickerSheet(
-    private val activity: Activity,
-    private val imported: List<Pair<AssetEntity, File>>,
-    private val onBuiltIn: (String) -> Unit,
-    private val onAsset: (AssetEntity) -> Unit,
-    private val onImport: () -> Unit,
-) {
-    fun show() {
-        val dialog = BottomSheetDialog(activity)
-        val grid = activity.sheetGrid(COLUMNS)
-        val size = activity.dp(CELL_SIZE_DP)
-        fun cell(view: View, desc: String, onClick: () -> Unit) {
-            view.contentDescription = desc
-            view.setPaddingAll(activity.dp(CELL_PADDING_DP))
-            view.setOnClickListener {
-                onClick()
-                dialog.dismiss()
-            }
-            grid.addView(view, GridLayout.LayoutParams().apply { width = size; height = size })
-        }
-        Stickers.builtIn.forEach { (id, res) ->
-            cell(ImageView(activity).apply { setImageResource(res) }, id) { onBuiltIn(id) }
-        }
-        imported.forEach { (asset, file) ->
-            val image = ImageView(activity).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
-            Glide.with(activity).asBitmap().load(file).override(size).into(image)
-            cell(image, activity.getString(R.string.cc_tool_sticker)) { onAsset(asset) }
-        }
-        val importButton = ImageView(activity).apply {
-            setImageResource(R.drawable.ic_plus_vector)
-            imageTintList = ColorStateList.valueOf(activity.getProperPrimaryColor())
-        }
-        cell(importButton, activity.getString(R.string.cc_import_sticker)) { onImport() }
-
-        dialog.setContentView(activity.sheetContent(R.string.cc_tool_sticker, activity.scrolling(grid)))
-        dialog.show()
-    }
-
-    companion object {
-        private const val COLUMNS = 4
-        private const val CELL_SIZE_DP = 72
     }
 }
 

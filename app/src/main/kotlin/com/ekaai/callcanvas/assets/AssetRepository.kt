@@ -3,7 +3,9 @@ package com.ekaai.callcanvas.assets
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import com.ekaai.callcanvas.data.AssetEntity
 import com.ekaai.callcanvas.data.CallCanvasDatabase
 import java.io.File
@@ -42,70 +44,156 @@ class AssetRepository(
     fun list(kind: AssetKind? = null) = if (kind == null) dao.getAll() else dao.getByKind(kind.name)
 
     /**
-     * Copies [uri] into managed storage. Static images larger than [MAX_DIMENSION] are downscaled and re-encoded as
-     * PNG so transparency survives. GIFs are kept byte for byte so they still animate.
+     * Copies [uri] into managed storage. Supports PNG, JPEG, WebP (static and animated), GIF, BMP, HEIC/HEIF and AVIF.
+     * Animated GIFs and animated WebPs are kept byte for byte so they keep animating. Static WebPs within
+     * [MAX_DIMENSION] are also kept byte for byte; other static images are decoded, downscaled if needed and stored
+     * as PNG (when transparent) or JPEG (when opaque).
      */
     @Throws(IOException::class)
     fun import(uri: Uri, requestedKind: AssetKind): AssetEntity {
-        val isGif = isGif(uri)
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IOException("Not an image")
+        val header = readHeader(uri)
+        val isGif = isGifHeader(header)
+        val isWebp = isWebpHeader(header)
+        val isAnimatedWebp = isWebp && isAnimatedWebpHeader(header)
+        val bounds = probeBounds(uri)
 
         val id = UUID.randomUUID().toString()
-        val kind = if (isGif) AssetKind.ANIMATION else requestedKind
+        val animated = isGif || isAnimatedWebp
+        val kind = when {
+            isGif -> AssetKind.ANIMATION
+            isAnimatedWebp && requestedKind != AssetKind.STICKER -> AssetKind.ANIMATION
+            else -> requestedKind
+        }
         val dir = File(filesDir, "$ROOT/${kind.dir}").apply { mkdirs() }
-        val (target, size) = if (isGif) {
-            copyGif(uri, File(dir, "$id.gif")) to (bounds.outWidth to bounds.outHeight)
-        } else {
-            copyStatic(uri, File(dir, "$id.png"), bounds)
+
+        val stored = when {
+            isGif -> {
+                val target = copyRaw(uri, File(dir, "$id.gif"), MAX_ANIMATED_BYTES)
+                StoredAsset(target, "image/gif", bounds.width, bounds.height)
+            }
+            isAnimatedWebp -> {
+                val target = copyRaw(uri, File(dir, "$id.webp"), MAX_ANIMATED_BYTES)
+                StoredAsset(target, "image/webp", bounds.width, bounds.height)
+            }
+            isWebp && maxOf(bounds.width, bounds.height) <= MAX_DIMENSION -> {
+                val target = copyRaw(uri, File(dir, "$id.webp"), MAX_ANIMATED_BYTES)
+                StoredAsset(target, "image/webp", bounds.width, bounds.height)
+            }
+            else -> copyStatic(uri, dir, id, bounds)
         }
 
         val asset = AssetEntity(
             id = id,
             kind = kind.name,
-            relativePath = target.relativeTo(filesDir).path,
-            mimeType = if (isGif) "image/gif" else "image/png",
-            width = size.first,
-            height = size.second,
-            sizeBytes = target.length(),
-            animated = isGif,
+            relativePath = stored.file.relativeTo(filesDir).path,
+            mimeType = stored.mimeType,
+            width = stored.width,
+            height = stored.height,
+            sizeBytes = stored.file.length(),
+            animated = animated,
             createdAt = System.currentTimeMillis(),
         )
         dao.insert(asset)
         return asset
     }
 
-    private fun isGif(uri: Uri): Boolean {
-        val header = ByteArray(GIF_HEADER.size)
-        val headerLength = resolver.openInputStream(uri)?.use { it.read(header) }
+    private data class ImageBounds(val width: Int, val height: Int, val mimeType: String?)
+
+    private data class StoredAsset(val file: File, val mimeType: String, val width: Int, val height: Int)
+
+    private fun readHeader(uri: Uri): ByteArray {
+        val buffer = ByteArray(HEADER_READ_BYTES)
+        val count = resolver.openInputStream(uri)?.use { it.read(buffer) }
             ?: throw IOException("Cannot open $uri")
-        return headerLength == header.size && header.contentEquals(GIF_HEADER)
+        return if (count <= 0) ByteArray(0) else buffer.copyOf(count)
     }
 
-    /** GIFs are copied byte for byte so they keep animating. */
-    private fun copyGif(uri: Uri, target: File): File {
+    private fun probeBounds(uri: Uri): ImageBounds {
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+        if (options.outWidth > 0 && options.outHeight > 0) {
+            return ImageBounds(options.outWidth, options.outHeight, options.outMimeType)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val probed = probeWithImageDecoder(uri)
+            if (probed != null) return probed
+        }
+        throw IOException("Not an image")
+    }
+
+    private fun probeWithImageDecoder(uri: Uri): ImageBounds? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+        var width = 0
+        var height = 0
+        var mimeType: String? = null
+        return try {
+            val source = ImageDecoder.createSource(resolver, uri)
+            val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                width = info.size.width
+                height = info.size.height
+                mimeType = info.mimeType
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                decoder.setTargetSize(1, 1)
+            }
+            bitmap.recycle()
+            if (width > 0 && height > 0) ImageBounds(width, height, mimeType) else null
+        } catch (_: IOException) {
+            null
+        }
+    }
+
+    /** Copies raw bytes (animated GIF, animated WebP, or bounded static WebP) within [maxBytes]. */
+    private fun copyRaw(uri: Uri, target: File, maxBytes: Long): File {
         val copied = resolver.openInputStream(uri)?.use { input ->
             FileOutputStream(target).use { output -> input.copyTo(output) }
         } ?: 0L
-        if (copied > MAX_GIF_BYTES) {
+        if (copied > maxBytes) {
             target.delete()
-            throw IOException("GIF too large")
+            throw IOException("Image too large")
         }
         return target
     }
 
-    /** Decodes with downsampling and stores as PNG. Returns the file and the stored size. */
-    private fun copyStatic(uri: Uri, target: File, bounds: BitmapFactory.Options): Pair<File, Pair<Int, Int>> {
-        val options = BitmapFactory.Options().apply {
-            inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, MAX_DIMENSION)
+    /** Decodes with downsampling and stores as PNG (with alpha) or JPEG (opaque JPEG photos). */
+    private fun copyStatic(uri: Uri, dir: File, id: String, bounds: ImageBounds): StoredAsset {
+        val bitmap = decodeDownsampled(uri, bounds)
+        val keepJpeg = !bitmap.hasAlpha() && bounds.mimeType == MIME_JPEG
+        val encoded = if (keepJpeg) {
+            EncodedFormat("jpg", MIME_JPEG, Bitmap.CompressFormat.JPEG, JPEG_QUALITY)
+        } else {
+            EncodedFormat("png", MIME_PNG, Bitmap.CompressFormat.PNG, PNG_QUALITY)
         }
-        val bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-            ?: throw IOException("Cannot decode image")
-        val size = bitmap.width to bitmap.height
-        FileOutputStream(target).use { bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
+        val target = File(dir, "$id.${encoded.ext}")
+        val width = bitmap.width
+        val height = bitmap.height
+        FileOutputStream(target).use { bitmap.compress(encoded.compressFormat, encoded.quality, it) }
         bitmap.recycle()
-        return target to size
+        return StoredAsset(target, encoded.mime, width, height)
+    }
+
+    private data class EncodedFormat(
+        val ext: String,
+        val mime: String,
+        val compressFormat: Bitmap.CompressFormat,
+        val quality: Int,
+    )
+
+    private fun decodeDownsampled(uri: Uri, bounds: ImageBounds): Bitmap {
+        val sample = sampleSize(bounds.width, bounds.height, MAX_DIMENSION)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                val source = ImageDecoder.createSource(resolver, uri)
+                return ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    if (sample > 1) decoder.setTargetSampleSize(sample)
+                }
+            } catch (_: IOException) {
+                // Fall back to BitmapFactory below.
+            }
+        }
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
+        return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+            ?: throw IOException("Cannot decode image")
     }
 
     /** Asset ids referenced by a design whose file or record is gone. */
@@ -143,9 +231,52 @@ class AssetRepository(
         const val ROOT = "callcanvas/assets"
         const val MAX_DIMENSION = 2048
         private const val PNG_QUALITY = 100
+        private const val JPEG_QUALITY = 92
         const val MAX_GIF_BYTES = 15L * 1024 * 1024
+        private const val MAX_ANIMATED_BYTES = MAX_GIF_BYTES
         const val CLEANUP_GRACE_MS = 24L * 60 * 60 * 1000
+        private const val HEADER_READ_BYTES = 64
+        private const val WEBP_SIGNATURE_OFFSET = 8
+        private const val WEBP_MIN_HEADER_BYTES = 12
+        private const val WEBP_VP8X_MIN_BYTES = 21
+        private const val WEBP_CHUNK_OFFSET = 12
+        private const val WEBP_FLAGS_OFFSET = 20
+        private const val WEBP_ANIM_FLAG = 0x02
+        private const val MIME_JPEG = "image/jpeg"
+        private const val MIME_PNG = "image/png"
         private val GIF_HEADER = "GIF8".toByteArray()
+        private val RIFF_HEADER = "RIFF".toByteArray()
+        private val WEBP_SIGNATURE = "WEBP".toByteArray()
+        private val VP8X_SIGNATURE = "VP8X".toByteArray()
+        private val ANIM_SIGNATURE = "ANIM".toByteArray()
+
+        fun isGifHeader(header: ByteArray): Boolean =
+            header.size >= GIF_HEADER.size && header.copyOfRange(0, GIF_HEADER.size).contentEquals(GIF_HEADER)
+
+        fun isWebpHeader(header: ByteArray): Boolean =
+            header.size >= WEBP_MIN_HEADER_BYTES &&
+                header.copyOfRange(0, RIFF_HEADER.size).contentEquals(RIFF_HEADER) &&
+                header.copyOfRange(WEBP_SIGNATURE_OFFSET, WEBP_MIN_HEADER_BYTES).contentEquals(WEBP_SIGNATURE)
+
+        fun isAnimatedWebpHeader(header: ByteArray): Boolean {
+            if (!isWebpHeader(header)) return false
+            if (header.size >= WEBP_VP8X_MIN_BYTES &&
+                header.copyOfRange(WEBP_CHUNK_OFFSET, WEBP_CHUNK_OFFSET + VP8X_SIGNATURE.size)
+                    .contentEquals(VP8X_SIGNATURE) &&
+                (header[WEBP_FLAGS_OFFSET].toInt() and WEBP_ANIM_FLAG) != 0
+            ) {
+                return true
+            }
+            return containsBytes(header, ANIM_SIGNATURE)
+        }
+
+        private fun containsBytes(haystack: ByteArray, needle: ByteArray): Boolean {
+            if (haystack.size < needle.size) return false
+            for (i in 0..(haystack.size - needle.size)) {
+                if (haystack.copyOfRange(i, i + needle.size).contentEquals(needle)) return true
+            }
+            return false
+        }
 
         @Volatile
         private var instance: AssetRepository? = null

@@ -48,6 +48,7 @@ class DesignLibraryAdapter(
     private val accentColor: Int,
     private val aspect: Float,
     private val values: DynamicValues,
+    private val usePresetSamples: Boolean,
     private val onBlank: () -> Unit,
     private val onDesign: (LibraryItem.Design) -> Unit,
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -214,7 +215,12 @@ class DesignLibraryAdapter(
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         }
         frame.addView(screen, fill)
-        screen.render(item.document, values, item.assets, RenderMode.THUMBNAIL)
+        val cardValues = if (usePresetSamples) {
+            DynamicValues.sampleForPreset(item.document.sourcePresetId ?: item.document.id)
+        } else {
+            values
+        }
+        screen.render(item.document, cardValues, item.assets, RenderMode.THUMBNAIL)
     }
 
     /** Keeps thumbnails at the phone's aspect ratio. */

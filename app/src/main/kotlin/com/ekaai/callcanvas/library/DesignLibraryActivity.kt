@@ -85,6 +85,7 @@ class DesignLibraryActivity : SimpleActivity() {
             getProperPrimaryColor(),
             screenAspect(),
             previewValues(),
+            !isContactMode,
             ::openBlank,
             ::onDesignClicked,
         )
@@ -192,7 +193,12 @@ class DesignLibraryActivity : SimpleActivity() {
         } else if (isContactMode) {
             options += getString(R.string.cc_assign_to, contactName) to { toast(R.string.cc_contact_unavailable) }
         }
-        options += getString(R.string.cc_preview) to { CallScreenPreviewActivity.start(this, doc, previewValues()) }
+        val previewData = if (isContactMode) {
+            previewValues()
+        } else {
+            DynamicValues.sampleForPreset(doc.sourcePresetId ?: doc.id)
+        }
+        options += getString(R.string.cc_preview) to { CallScreenPreviewActivity.start(this, doc, previewData) }
         options += getString(if (item.isPreset) R.string.cc_customise else R.string.cc_edit) to { edit(item) }
         options += getString(R.string.cc_duplicate) to { duplicate(doc) }
         if (!item.isPreset) {

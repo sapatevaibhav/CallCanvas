@@ -22,12 +22,10 @@ class EditorState(initial: DesignDocument, private val historyLimit: Int = DEFAU
     private val undoStack = ArrayDeque<DesignDocument>()
     private val redoStack = ArrayDeque<DesignDocument>()
     private var transactionStart: DesignDocument? = null
-    private var clipboard: DesignElement? = null
 
     val selected get() = selectedId?.let { document.element(it) }
     val canUndo get() = undoStack.isNotEmpty()
     val canRedo get() = redoStack.isNotEmpty()
-    val canPaste get() = clipboard != null
     val isDirty get() = document != savedDocument
 
     fun markSaved(saved: DesignDocument) {
@@ -123,18 +121,6 @@ class EditorState(initial: DesignDocument, private val historyLimit: Int = DEFAU
         val elements = document.elements.toMutableList().apply { add(index + 1, copy) }
         commit(document.copy(elements = elements))
         selectedId = copy.id
-        return copy
-    }
-
-    fun copy(id: String) {
-        clipboard = document.element(id)
-    }
-
-    fun paste(): DesignElement? {
-        val source = clipboard ?: return null
-        val copy = source.copy(id = newId(), frame = source.frame.offset(PASTE_OFFSET, PASTE_OFFSET), locked = false)
-        clipboard = copy
-        add(copy)
         return copy
     }
 

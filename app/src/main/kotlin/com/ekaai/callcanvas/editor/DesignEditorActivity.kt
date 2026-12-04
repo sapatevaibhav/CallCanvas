@@ -75,7 +75,7 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
         data object NewImage : ImportTarget()
         data object NewSticker : ImportTarget()
         data object Background : ImportTarget()
-        data class Replace(val id: String) : ImportTarget()
+        data class Replace(val id: String, val kind: AssetKind = AssetKind.IMAGE) : ImportTarget()
     }
 
     private val pickMedia = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -153,6 +153,9 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
             val missing = assetRepository.findMissing(document.assetIds())
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                if (!intent.hasExtra(EXTRA_CALLER_NAME)) {
+                    values = DynamicValues.sampleForPreset(document.sourcePresetId ?: document.id)
+                }
                 assets = resolved
                 factory = ElementFactory(document.canvas.aspectRatio)
                 val editor = EditorState(document)
@@ -201,10 +204,6 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
             R.id.editor_preview to { _ -> preview() },
             R.id.editor_save to { _ -> save(finishAfter = false) },
             R.id.editor_rename to { _ -> rename() },
-            R.id.editor_paste to { _ ->
-                if (state.paste() == null) toast(R.string.cc_nothing_to_paste)
-                refresh(true)
-            },
             R.id.editor_layers to { _ -> showLayers() },
             R.id.editor_device to { _ -> choosePreviewSize() },
             R.id.editor_safe_area to { item ->
@@ -226,7 +225,6 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
         val ready = editorState != null
         menu.findItem(R.id.editor_undo)?.setEnabledWithAlpha(ready && state.canUndo)
         menu.findItem(R.id.editor_redo)?.setEnabledWithAlpha(ready && state.canRedo)
-        menu.findItem(R.id.editor_paste)?.isEnabled = ready && state.canPaste
         binding.editorToolbar.title = if (ready) state.document.name else ""
     }
 
@@ -557,7 +555,11 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
     }
 
     override fun pickSticker(replaceId: String?) {
-        val assetTarget = if (replaceId != null) ImportTarget.Replace(replaceId) else ImportTarget.NewSticker
+        val assetTarget = if (replaceId != null) {
+            ImportTarget.Replace(replaceId, AssetKind.STICKER)
+        } else {
+            ImportTarget.NewSticker
+        }
         ensureBackgroundThread {
             val stickers = assetRepository.list(AssetKind.STICKER)
                 .map { it to assetRepository.file(it) }
@@ -592,7 +594,11 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
     }
 
     private fun importAsset(uri: Uri, target: ImportTarget) {
-        val kind = if (target == ImportTarget.NewSticker) AssetKind.STICKER else AssetKind.IMAGE
+        val kind = when (target) {
+            ImportTarget.NewSticker -> AssetKind.STICKER
+            is ImportTarget.Replace -> target.kind
+            else -> AssetKind.IMAGE
+        }
         toast(R.string.cc_importing)
         ensureBackgroundThread {
             val asset = try {
@@ -643,9 +649,25 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
         val file = assets[content.assetId]?.file ?: return toast(R.string.cc_missing_assets)
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, options)
-        options.inSampleSize = AssetRepository.sampleSize(options.outWidth, options.outHeight, CROP_PREVIEW_SIZE)
-        options.inJustDecodeBounds = false
-        val bitmap = BitmapFactory.decodeFile(file.path, options) ?: return toast(R.string.cc_import_failed)
+        val bitmap = if (options.outWidth > 0 && options.outHeight > 0) {
+            options.inSampleSize = AssetRepository.sampleSize(options.outWidth, options.outHeight, CROP_PREVIEW_SIZE)
+            options.inJustDecodeBounds = false
+            BitmapFactory.decodeFile(file.path, options)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
+                android.graphics.ImageDecoder.decodeBitmap(
+                    android.graphics.ImageDecoder.createSource(file),
+                ) { decoder, info, _ ->
+                    decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+                    val sample = AssetRepository.sampleSize(info.size.width, info.size.height, CROP_PREVIEW_SIZE)
+                    if (sample > 1) decoder.setTargetSampleSize(sample)
+                }
+            } catch (_: Exception) {
+                null
+            }
+        } else {
+            null
+        } ?: return toast(R.string.cc_import_failed)
         val cropView = CropView(this, bitmap, content.crop)
         val height = (resources.displayMetrics.heightPixels * CROP_HEIGHT_FRACTION).toInt()
         val container = FrameLayout(this).apply {

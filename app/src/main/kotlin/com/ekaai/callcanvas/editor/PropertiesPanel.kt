@@ -117,14 +117,6 @@ class PropertiesPanel(private val context: Context, private val host: EditorHost
                     state.duplicate(id)
                     host.refresh(true)
                 },
-                PanelBuilder.Action(R.drawable.ic_copy_vector, str(R.string.cc_copy)) {
-                    state.copy(id)
-                    host.showMessage(R.string.cc_copied)
-                },
-                PanelBuilder.Action(R.drawable.cc_ic_paste, str(R.string.cc_paste), enabled = state.canPaste) {
-                    state.paste()
-                    host.refresh(true)
-                },
                 PanelBuilder.Action(
                     R.drawable.ic_delete_vector,
                     str(R.string.cc_delete),

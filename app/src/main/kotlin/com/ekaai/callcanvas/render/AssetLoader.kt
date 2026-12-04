@@ -11,7 +11,7 @@ import java.security.MessageDigest
 
 /**
  * Loads images through Glide, which decodes off the main thread, downsamples to the view size and caches in memory.
- * GIFs animate only when [animate] is set; otherwise their first frame is shown.
+ * Animated GIFs and WebPs animate only when [animate] is set; otherwise their first frame is shown.
  */
 object AssetLoader {
     fun loadAsset(view: ImageView, asset: RenderAsset?, crop: CropRect, animate: Boolean) {
@@ -21,10 +21,11 @@ object AssetLoader {
             return
         }
         val glide = Glide.with(view)
-        val request = if (asset.animated && animate) {
-            glide.asGif().load(asset.file)
-        } else {
-            glide.asBitmap().load(asset.file)
+        val isGif = asset.file.extension.equals("gif", ignoreCase = true)
+        val request = when {
+            asset.animated && animate && isGif -> glide.asGif().load(asset.file)
+            asset.animated && animate && crop.isFull -> glide.asDrawable().load(asset.file)
+            else -> glide.asBitmap().load(asset.file)
         }
         val transformed = if (crop.isFull) request else request.transform(CropTransformation(crop))
         transformed.into(view)

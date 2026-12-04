@@ -26,10 +26,6 @@
         android:title="@string/cc_rename"
         app:showAsAction="never" />
     <item
-        android:id="@+id/editor_paste"
-        android:title="@string/cc_paste"
-        app:showAsAction="never" />
-    <item
         android:id="@+id/editor_layers"
         android:title="@string/cc_layers"
         app:showAsAction="never" />

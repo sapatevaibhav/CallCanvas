@@ -1,6 +1,7 @@
 package com.ekaai.callcanvas.design
 
 import com.ekaai.callcanvas.editor.ElementFactory
+import com.ekaai.callcanvas.render.DynamicValues
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -48,5 +49,14 @@ class PresetLibraryTest {
     fun blankDocumentHasMandatoryControls() {
         val blank = ElementFactory.blankDocument("b", "Blank", 9f / 20f)
         assertTrue(DesignValidator().validate(blank).isClean)
+    }
+
+    @Test
+    fun presetSampleCallerNamesMatchTemplates() {
+        assertEquals("Anju❤️", DynamicValues.sampleForPreset(PresetLibrary.STACK).callerName)
+        assertEquals("Didi 🧟‍♀️🧙", DynamicValues.sampleForPreset(PresetLibrary.SLIDE).callerName)
+        assertEquals("My world (dad)", DynamicValues.sampleForPreset(PresetLibrary.RISE).callerName)
+        assertEquals("Crush 💩🤡", DynamicValues.sampleForPreset(PresetLibrary.MINIMAL).callerName)
+        assertEquals("Aai 🫶", DynamicValues.sampleForPreset(PresetLibrary.CLASSIC).callerName)
     }
 }
