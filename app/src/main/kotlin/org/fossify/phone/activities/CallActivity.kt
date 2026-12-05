@@ -43,10 +43,16 @@ import kotlin.math.min
 
 class CallActivity : SimpleActivity() {
     companion object {
+        const val ACTION_ACCEPT_CALL = "com.ekaai.callcanvas.action.ACCEPT_CALL"
+
         fun getStartIntent(context: Context): Intent {
             val openAppIntent = Intent(context, CallActivity::class.java)
             openAppIntent.flags = Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             return openAppIntent
+        }
+
+        fun getAcceptIntent(context: Context): Intent = getStartIntent(context).apply {
+            action = ACTION_ACCEPT_CALL
         }
     }
 
@@ -92,11 +98,21 @@ class CallActivity : SimpleActivity() {
         addLockScreenFlags()
         CallManager.addListener(callCallback)
         updateCallContactInfo(CallManager.getPrimaryCall())
+        handleIntentAction(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         updateState()
+        handleIntentAction(intent)
+    }
+
+    private fun handleIntentAction(intent: Intent?) {
+        if (intent?.action == ACTION_ACCEPT_CALL) {
+            intent.action = null
+            acceptCall()
+        }
     }
 
     override fun onResume() {
