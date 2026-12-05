@@ -19,7 +19,7 @@ gradlePlugins-agp = "9.4.1"
 #Other
 indicatorFastScroll = "c7873f7168"
 autofitTextView = "0.2.1"
-libphonenumberVersion = "9.0.40"
+libphonenumberVersion = "9.0.44"
 #Testing
 androidxTestRunner = "1.6.2"
 androidxTestExtJunit = "1.2.1"
