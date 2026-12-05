@@ -1,7 +1,7 @@
 [versions]
 #jetbrains
 geocoderVersion = "3.40"
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 kotlinxSerializationJson = "1.11.0"
 #KSP and Room (Room runtime comes from Commons)
 ksp = "2.3.10"
