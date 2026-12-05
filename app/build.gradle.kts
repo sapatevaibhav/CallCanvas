@@ -23,6 +23,10 @@ fun hasSigningVars(): Boolean {
             && providers.environmentVariable("SIGNING_STORE_PASSWORD").orNull != null
 }
 
+val isSplitApkBuild = gradle.startParameter.taskNames.any {
+    it.endsWith("SplitRelease", ignoreCase = true)
+} || providers.gradleProperty("splitApks").orNull?.toBoolean() == true
+
 base {
     val versionCode = project.property("VERSION_CODE").toString().toInt()
     archivesName = "callcanvas-$versionCode"
@@ -132,6 +136,29 @@ android {
             enableSplit = false
         }
     }
+
+    if (isSplitApkBuild) {
+        splits {
+            abi {
+                isEnable = true
+                reset()
+                include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+                isUniversalApk = false
+            }
+        }
+    }
+}
+
+tasks.register("assembleFossSplitRelease") {
+    group = "build"
+    description = "Assembles per-ABI split release APKs for the foss flavor."
+    dependsOn("assembleFossRelease")
+}
+
+tasks.register("assembleGplaySplitRelease") {
+    group = "build"
+    description = "Assembles per-ABI split release APKs for the gplay flavor."
+    dependsOn("assembleGplayRelease")
 }
 
 ksp {

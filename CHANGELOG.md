@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+### Added
+- CallCanvas call screen designer, Room database (`callcanvas.db`), 5 built-in presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), interactive editor (`DesignEditorActivity`), preview (`CallScreenPreviewActivity`), and `Screens` library tab (`DesignLibraryActivity`)
+- Multi-format local media imports (PNG, JPEG, static & animated WebP, GIF, BMP, HEIC/HEIF, AVIF) in `AssetRepository`
+- Optional GIF-free online sticker search and local caching via StickerAPI (`OnlineStickerRepository` / `StickerSheet`)
+- Per-contact and default "all callers" incoming call screen resolution and `CallActivity` overlay (`CustomIncomingScreen`) with 600 ms preload (`IncomingDesignLoader`)
+- Android 12+ `Notification.CallStyle.forIncomingCall` incoming notifications (`CallNotificationManager`) with direct Answer handling (`CallActivity`)
+- Custom `AboutActivity` with upstream attribution, Goeist/libphonenumber/third-party licences, FAQ, `contact@ekaai.tech` issue report action, and `ekaai.tech` footer
+- `:app:assembleFossSplitRelease` and `:app:assembleGplaySplitRelease` Gradle tasks for per-ABI split release APKs
+
+### Changed
+- Rebranded application ID to `com.ekaai.callcanvas` (`0.1.0`) based on Fossify Phone `1.11.1`, with new launcher/store icons (`graphics/icon.png`) and default Goeist typography
+- Reordered main navigation tabs to **Call history → Favourites → Contacts → Screens** and placed **My designs** above presets
+- Upgraded `DesignLibraryActivity` popup menu with outlined vector icons
+
+---
+*Upstream Fossify Phone history below:*
+
 ## [1.11.1] - 2026-02-01
 ### Changed
 - Updated translations

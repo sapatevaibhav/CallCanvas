@@ -1,0 +1,6 @@
+Initial CallCanvas 0.1.0 release built on Fossify Phone 1.11.1:
+• Visual incoming call screen editor with 5 presets, drawing brush, shapes, stickers, photos & undo/redo
+• Online sticker search & local multi-format media caching (PNG/JPEG/WebP/AVIF/HEIC/GIF)
+• Per-contact & default all-callers incoming call screens (Screens tab)
+• Android 12+ CallStyle incoming call notifications
+• New CallCanvas icon, Goeist typography & About page with issue reporting

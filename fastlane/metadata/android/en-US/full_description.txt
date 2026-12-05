@@ -1,19 +1,25 @@
-CallCanvas is a phone app for everyday calling, with incoming call screens you can design yourself.
+CallCanvas is a private, open-source phone app for everyday calling — with incoming call screens you can design yourself for individual contacts or all callers.
 
-CALLING
+EVERYDAY PHONE & DIALER
 • Make and receive calls as your default phone app
-• Contacts, favourites, call history and speed dial
-• Dual SIM support, conference calls, Bluetooth and speaker routing
-• Block unknown or hidden numbers
+• Call history, favourites, contacts, and speed dial
+• Dual SIM support, conference calls, speaker and Bluetooth audio routing
+• Block unwanted, unknown, or hidden numbers
+• Clean Android CallStyle incoming call notifications and dialpad support
 
-YOUR OWN CALL SCREENS (in development)
-• Design an incoming call screen on a blank canvas with photos, text, stickers and drawings
-• Place the caller's name, number and the answer and reject buttons anywhere
-• Give each contact their own design
+DESIGN YOUR OWN INCOMING CALL SCREENS
+• Start from 5 built-in presets (Classic, Slide, Rise, Minimal, Stack) or build from a blank canvas
+• Add custom backgrounds (solid colour, multi-stop gradient, or your own photo with optional blur and tint)
+• Place dynamic caller name, phone number, contact photo (with custom shapes and borders), text, shapes, stickers, and freehand drawings anywhere
+• Customise answer and reject buttons or swipe sliders
+• Move, resize, rotate, snap to guides, reorder layers, crop images, and undo/redo up to 100 steps
+• Import PNG, JPEG, static & animated WebP, GIF, BMP, HEIC/HEIF, and AVIF images
+• Search and cache online stickers locally so your call screens work offline during calls
+• Preview full-screen before saving, and assign unique designs per contact or as your default screen for all callers
 
 PRIVATE BY DESIGN
-• No account, no ads and no tracking
-• Contacts and photos stay on your device
-• Works fully offline
+• No account required, no ads, and no tracking
+• Contacts, call history, photos, and designs stay on your device
+• Internet access is used only when you choose to search or download online stickers
 
-CallCanvas is open source under the GNU GPL v3. It is based on Fossify Phone, which continues Simple Dialer by Simple Mobile Tools. Thanks to their authors and contributors.
+CallCanvas is open source under the GNU GPL v3. It is based on Fossify Phone, which continues Simple Dialer by Simple Mobile Tools.

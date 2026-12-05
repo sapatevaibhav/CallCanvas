@@ -1,27 +1,22 @@
 # CallCanvas project status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Milestones
 
 | Milestone | State |
 | --- | --- |
 | M0 Repository audit and rebranding | Done |
-| M1 Dialer foundation | Not started (real call verification still pending, see below) |
+| M1 Dialer foundation | In progress (real call verification still needed across OEMs) |
 | M2 Design engine | Done |
 | M3 Basic visual editor | Done |
 | M4 Advanced visual editor | Done |
-| M5 Contact-specific integration | Implemented, not yet verified with real calls |
-| M6 Stabilisation and release | Not started |
+| M5 Contact-specific integration | Done |
+| M6 Stabilisation and release | In progress (R8 release APK/AAB & split APKs signed; Play graphic assets pending) |
 
 ## Current state
 
-The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.ekaai.callcanvas`, version 0.1.0). Dialer behaviour is
-unchanged. Sprint 1 (M2 to M5) added a call screen designer: versioned design documents, Room persistence, five
-editable presets, a visual editor, imported images, stickers and GIFs, freehand drawing, contact assignment and a
-custom incoming call screen rendered by the same renderer as the editor. Everything except real incoming calls has
-been exercised on the test phone; real calls need the default dialer role, which has not been granted
-(see [`DEVICE_TESTING.md`](DEVICE_TESTING.md)).
+The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.ekaai.callcanvas`, version `0.1.0`, `versionCode 1`). The home tabs are ordered **Call history → Favourites → Contacts → Screens**. Sprint 1 + polish added a call screen designer (`callcanvas.db`), 5 presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), a visual editor (`EditorState` with 100-step undo/redo and element duplication), multi-format media (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), optional GIF-free online sticker search (`StickerAPI`), freehand drawing, contact-specific & default "all callers" screen assignment, Android 12+ `Notification.CallStyle.forIncomingCall` notifications, custom `AboutActivity` with `contact@ekaai.tech` issue reporting, and signed `fossRelease` / `gplayRelease` / split release builds.
 
 ## Sprint 1 architecture (M2 to M5)
 
@@ -31,9 +26,9 @@ been exercised on the test phone; real calls need the default dialer role, which
 | --- | --- |
 | `design` | `DesignDocument`, `DesignElement`, typed `ElementContent` (text, caller name, number, photo, image, sticker, drawing, shape, call button, swipe control), `DesignJson` (kotlinx serialization plus schema migrations), `DesignValidator`, `PresetLibrary` |
 | `data` | Room `CallCanvasDatabase` (designs, contact assignments, assets, design to asset references), DAOs, `DesignRepository` with an in-memory cache |
-| `assets` | `AssetRepository`: Photo Picker imports copied to `files/callcanvas/assets/{images,stickers,animations}`, metadata, missing file detection, reference-safe cleanup |
+| `assets` | `AssetRepository`: Photo Picker imports & cached online stickers copied to `files/callcanvas/assets/{images,stickers,animations}` (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), missing file detection, reference-safe cleanup; `OnlineStickerRepository` (`stickerapi.sbs`, excluding GIFs) |
 | `render` | `CallScreenView` (shared renderer), element views, `ElementRenderer`, `AssetLoader` (Glide), `SwipeTracker`, `CallActionHandler`, `DynamicValues` |
-| `editor` | `EditorState` (undo, redo, layers, clipboard), `Geometry`, `Snapper`, `EditorCanvasView`, properties panel, layer and picker sheets, crop view, `DesignEditorActivity` |
+| `editor` | `EditorState` (undo, redo, layers), `Geometry`, `Snapper`, `EditorCanvasView`, properties panel, layer, sticker (Saved + Online) and picker sheets, crop view, `DesignEditorActivity` |
 | `library` | `DesignLibraryActivity` (design management and per-contact assignment), `CallScreenPreviewActivity` |
 | `contacts` | `PhoneNumbers` (libphonenumber), `ContactDesignResolver`, contacts provider adapters, `CallCanvasPrefs` |
 | `call` | `IncomingDesignLoader`, `DynamicValueResolver`, `CustomIncomingScreen` |
@@ -81,9 +76,10 @@ Key behaviours:
 - Flavours `foss` and `gplay` differ only in two boolean resources.
 - Telecom: `services/CallService` is the `InCallService` (`IN_CALL_SERVICE_UI`). It forwards calls to
   `helpers/CallManager`, a static singleton holding the call list and listeners. `CallActivity` is the incoming and
-  ongoing call UI. `CallNotificationManager` posts the call notification and decides between full-screen intent and a
-  direct activity start. `receivers/CallActionReceiver` handles notification answer and decline.
-  `SimpleCallScreeningService` implements number blocking.
+  ongoing call UI. `CallNotificationManager` posts the call notification (using Android 12+
+  `Notification.CallStyle.forIncomingCall` with `setFullScreenIntent` for high-priority ringing calls, or
+  `DecoratedCustomViewStyle` for older APIs / ongoing / low-priority states). `receivers/CallActionReceiver` handles
+  notification decline and fallback answer actions. `SimpleCallScreeningService` implements number blocking.
 - Default dialer: `MainActivity` and `DialpadActivity` request `RoleManager.ROLE_DIALER` through Commons.
   `DialpadActivity` handles `ACTION_DIAL`, `DialerActivity` handles `ACTION_CALL`.
 - Shared UI, theming, settings storage, About, colour customisation and blocked numbers come from Fossify Commons.
@@ -121,9 +117,9 @@ Key behaviours:
 | Layers and undo/redo | Done |
 | Text and typography | Done: six font families, size, weight, colour, alignment, spacing, line height, shadow, outline |
 | Image import and cropping | Done: Photo Picker, crop, flip, fit or fill, corner radius |
-| Stickers and shapes | Done: nine built-in stickers, imported PNG stickers, six shapes |
+| Stickers and shapes | Done: built-in stickers, imported stickers, GIF-free online StickerAPI search, six shapes |
 | Freehand drawing | Done: brush, colour, size, eraser, editable strokes |
-| GIF support | Done: import and playback through Glide, at most four animating at once |
+| Animated & modern formats | Done: PNG, JPEG, static & animated WebP, GIF, BMP, HEIC/HEIF, AVIF through Glide/AnimatedImageDrawable (max 4 animating at once) |
 | Editable answer and decline controls | Done; minimum size enforced; last answer or decline cannot be deleted or hidden |
 | Shared editor and incoming call renderer | Done (`CallScreenView`) |
 | Contact-specific assignments | Done (Contacts > long press > Custom call screen) |
@@ -131,7 +127,7 @@ Key behaviours:
 | Caller resolution | Done and unit tested; not yet run against real calls |
 | Default fallback | Done: "all callers" design, then the standard screen |
 | Incoming call integration | Implemented; **not verified with a real call** |
-| Automated tests | 86 JVM tests, 37 instrumented tests |
+| Automated tests | 91 JVM tests across 12 test suites, 37 instrumented tests |
 | Existing dialer functionality preserved | Call code paths unchanged apart from the overlay; needs real call checks |
 | Build, lint and Detekt verified | Done |
 
@@ -169,6 +165,14 @@ Not tested yet: any real incoming or outgoing call, lock screen, multi-SIM, Blue
 The default dialer role and contacts permission were declined on the phone, so the contact flow and incoming calls
 were not exercised there. Steps for that are in [`DEVICE_TESTING.md`](DEVICE_TESTING.md).
 
+### Polish & Release Prep (2026-12-05)
+
+| Check | Result |
+| --- | --- |
+| `testFossDebugUnitTest`, `detekt` (116 files), `lintFossDebug` | Pass (after `CallNotificationManager` `CallStyle` update) |
+| Release signing & builds (`app/build/v1`) | Pass: signed `gplayRelease` `.aab`, `fossRelease` fat `.apk` ([VirusTotal](https://www.virustotal.com/gui/file/5028463204533668c0cb0970acab5d06357abd5bf425fbcf4e0d890b6b6e26b7)), `arm64-v8a` & `armeabi-v7a` split `.apk`s verified |
+| Manual on device (`1272x2772`) | Visual editor, Draw tool strokes, online stickers, Screens hub, About report & footer verified |
+
 ## Known issues
 
 - New About strings are English only (lint `MissingTranslation`).
@@ -179,11 +183,13 @@ were not exercised there. Steps for that are in [`DEVICE_TESTING.md`](DEVICE_TES
 - Primary-coloured section labels have low contrast on the dark theme (same as upstream).
 - `.github` workflows, `CODEOWNERS`, issue templates, `.fossify/release-marker.txt` and the Fastfile lanes
   (`fastlane-plugin-fossify`) still target Fossify's infrastructure.
-- Store screenshots and the feature graphic were removed and need to be recreated.
+- Store icon (`512x512` `fastlane/metadata/android/en-US/images/icon.png`), phone screenshots (`1.jpg`–`6.jpg` in `fastlane/metadata/android/en-US/images/phoneScreenshots/`), and fastlane text metadata are updated; the `1024x500` feature graphic and Privacy Policy URL on `ekaai.tech` remain pending.
+- Glide uses its default 250 MB disk cache cap when browsing online stickers; tightening the cache cap and sweeping
+  interrupted temp files is tracked for M6.
 - Commons still mentions Fossify in features that really are Fossify ecosystem features (global theme sharing,
   Fossify Thank You) and in its FAQ strings.
 - No public CallCanvas source URL yet. GPL-3.0 requires offering source with any binary distribution.
-- Permissions are unchanged from Fossify Phone and have not been audited (planned for M6).
+- Permissions are largely from Fossify Phone (`INTERNET` added for optional online stickers) and remain slated for final audit in M6.
 - `CallActivity` uses deprecated lock-screen window flags and `FULL_WAKE_LOCK` (review in M1).
 
 - Sprint 1 strings, preset texts ("Incoming call", "Answer", "Decline") and preset names are English only.

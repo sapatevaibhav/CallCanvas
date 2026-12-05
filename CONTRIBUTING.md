@@ -1,8 +1,16 @@
-### Reporting
-Before you report something, read the reporting rules [here](https://github.com/FossifyOrg/General-Discussion#how-do-i-suggest-an-improvement-ask-a-question-or-report-an-issue) please.
+# Contributing to CallCanvas
 
-### Contributing as a developer
-Some instructions about code style and everything that has to be done to increase the chance of your code getting accepted can be found at the [General Discussion](https://github.com/FossifyOrg/General-Discussion#contribution-rules-for-developers) section. 
+Thank you for helping improve CallCanvas!
 
-### Contributing as a non developer
-In case you just want to for example improve a translation, you can find the way of doing it [here](https://github.com/FossifyOrg/General-Discussion#how-can-i-suggest-an-edit-to-a-file).
+## Reporting Issues
+* Email bug reports directly via **About → Report an issue** in the app or write to `contact@ekaai.tech` (include app version, device model, Android version, and steps to reproduce).
+* Visit [ekaai.tech](https://ekaai.tech) for project contact details.
+
+## Contributing Code
+1. Build and verify locally before submitting changes:
+   ```bash
+   ./gradlew :app:testFossDebugUnitTest :app:detekt :app:lintFossDebug
+   ```
+2. Keep inherited dialer code under `org.fossify.phone.*` minimal and well-commented; place new CallCanvas functionality under `com.ekaai.callcanvas.*`.
+3. Never commit `keystore.properties`, `.jks`/`.keystore` files, or secrets.
+4. Preserve GPL-3.0 licence headers and attribution to Fossify Phone / Fossify Commons / Simple Dialer. See [`NOTICE.md`](NOTICE.md).
