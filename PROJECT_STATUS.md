@@ -16,7 +16,7 @@ Last updated: 2026-12-05
 
 ## Current state
 
-The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.ekaai.callcanvas`, version `0.1.0`, `versionCode 1`). The home tabs are ordered **Call history → Favourites → Contacts → Screens**. Sprint 1 + polish added a call screen designer (`callcanvas.db`), 5 presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), a visual editor (`EditorState` with 100-step undo/redo and element duplication), multi-format media (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), optional GIF-free online sticker search (`StickerAPI`), freehand drawing, contact-specific & default "all callers" screen assignment, Android 12+ `Notification.CallStyle.forIncomingCall` notifications, custom `AboutActivity` with `contact@ekaai.tech` issue reporting, and signed `fossRelease` / `gplayRelease` / split release builds.
+The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.ekaai.callcanvas`, version `0.1.0`, `versionCode 1`, hosted at `https://github.com/sapatevaibhav/CallCanvas`). The home tabs are ordered **Call history → Favourites → Contacts → Screens**. Sprint 1 + polish added a call screen designer (`callcanvas.db`), 5 presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), a visual editor (`EditorState` with 100-step undo/redo and element duplication), multi-format media (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), optional GIF-free online sticker search (`StickerAPI`), freehand drawing, contact-specific & default "all callers" screen assignment, Android 12+ `Notification.CallStyle.forIncomingCall` notifications, custom `AboutActivity` with `contact@ekaai.tech` issue reporting, and signed `fossRelease` / `gplayRelease` / split release builds.
 
 ## Sprint 1 architecture (M2 to M5)
 
@@ -181,14 +181,11 @@ were not exercised there. Steps for that are in [`DEVICE_TESTING.md`](DEVICE_TES
   1px from the system font. Glyphs themselves are identical.
 - Commons Compose screens start from a hard-coded green colour scheme before applying the user colour.
 - Primary-coloured section labels have low contrast on the dark theme (same as upstream).
-- `.github` workflows, `CODEOWNERS`, issue templates, `.fossify/release-marker.txt` and the Fastfile lanes
-  (`fastlane-plugin-fossify`) still target Fossify's infrastructure.
 - Store icon (`512x512` `fastlane/metadata/android/en-US/images/icon.png`), phone screenshots (`1.jpg`–`6.jpg` in `fastlane/metadata/android/en-US/images/phoneScreenshots/`), and fastlane text metadata are updated; the `1024x500` feature graphic and Privacy Policy URL on `ekaai.tech` remain pending.
 - Glide uses its default 250 MB disk cache cap when browsing online stickers; tightening the cache cap and sweeping
   interrupted temp files is tracked for M6.
 - Commons still mentions Fossify in features that really are Fossify ecosystem features (global theme sharing,
   Fossify Thank You) and in its FAQ strings.
-- No public CallCanvas source URL yet. GPL-3.0 requires offering source with any binary distribution.
 - Permissions are largely from Fossify Phone (`INTERNET` added for optional online stickers) and remain slated for final audit in M6.
 - `CallActivity` uses deprecated lock-screen window flags and `FULL_WAKE_LOCK` (review in M1).
 
@@ -196,7 +193,7 @@ were not exercised there. Steps for that are in [`DEVICE_TESTING.md`](DEVICE_TES
 - The editor and preview are portrait only.
 - Contacts that exist only in the Commons private contacts store cannot be assigned a design.
 - Editing a design from a contact's Custom call screen assigns the saved design to that contact.
-- Release (R8) build not run on a device yet; serialization and Room keep rules rely on library defaults.
+- The `fossRelease` (R8) build has been smoke-tested on device for UI/editor/stickers; real incoming calls as default dialer remain pending full M1 verification.
 - The 600 ms load budget is a guess; a cold process may exceed it and show the standard screen for that call.
 
 ## Outstanding work

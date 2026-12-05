@@ -3,8 +3,8 @@
 Thank you for helping improve CallCanvas!
 
 ## Reporting Issues
-* Email bug reports directly via **About → Report an issue** in the app or write to `contact@ekaai.tech` (include app version, device model, Android version, and steps to reproduce).
-* Visit [ekaai.tech](https://ekaai.tech) for project contact details.
+* Open an issue at [github.com/sapatevaibhav/CallCanvas/issues](https://github.com/sapatevaibhav/CallCanvas/issues), email directly via **About → Report an issue** in the app, or write to `contact@ekaai.tech` (include app version, device model, Android version, and steps to reproduce).
+* Repository & project home: [CallCanvas on GitHub](https://github.com/sapatevaibhav/CallCanvas) · [ekaai.tech](https://ekaai.tech)
 
 ## Contributing Code
 1. Build and verify locally before submitting changes:

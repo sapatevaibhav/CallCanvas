@@ -2,11 +2,11 @@
 
 CallCanvas is a modified version of [Fossify Phone](https://github.com/FossifyOrg/Phone), which continues
 [Simple Dialer](https://github.com/SimpleMobileTools/Simple-Dialer) by Simple Mobile Tools. All credit for the
-original dialer belongs to the authors and contributors of those projects. Their history is preserved in this
-repository's Git log.
+original dialer belongs to the authors and contributors of those projects. CallCanvas is maintained as a standalone
+repository seeded from Fossify Phone 1.11.1 (commit `eb1d3859`).
 
 CallCanvas is distributed under the GNU General Public License v3.0, the same licence as the original work. See
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE). Source code is published at [github.com/sapatevaibhav/CallCanvas](https://github.com/sapatevaibhav/CallCanvas).
 
 ## Upstream versions
 

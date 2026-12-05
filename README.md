@@ -6,6 +6,18 @@
 
 ---
 
+## Screenshots
+
+| Drawing Screen | Visual Canvas Editor | Screens & Presets Hub |
+| :---: | :---: | :---: |
+| <img alt="Draw Screen" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="220" /> | <img alt="Visual Canvas Editor" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="220" /> | <img alt="Screens and Presets Hub" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="220" /> |
+
+| Background Screen | Stickers | Dialpad & Search |
+| :---: | :---: | :---: |
+| <img alt="Background Screen" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg" width="220" /> | <img alt="Stickers" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="220" /> | <img alt="Dialpad and Search" src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg" width="220" /> |
+
+---
+
 ## Features
 
 ### Everyday Dialer & Contacts
@@ -81,6 +93,7 @@ Copy [`keystore.properties_sample`](keystore.properties_sample) to `keystore.pro
 * **Goeist** font by Aniket Pawar (Shadcn Labs), derived from Geist — [SIL Open Font License 1.1](third_party/goeist-font/OFL.txt).
 * Interface icons & local stickers (`cc_ic_*`, `cc_sticker_*`) use path data from Google Material Icons and Material Design Icons (Apache License 2.0).
 * Online sticker search powered by StickerAPI (`stickerapi.sbs`).
-* Bug reports & support: `contact@ekaai.tech` · [ekaai.tech](https://ekaai.tech)
+* Bug reports & support: [GitHub Issues](https://github.com/sapatevaibhav/CallCanvas/issues) · `contact@ekaai.tech` · [ekaai.tech](https://ekaai.tech)
+* Source code: [github.com/sapatevaibhav/CallCanvas](https://github.com/sapatevaibhav/CallCanvas)
 
 CallCanvas is licensed under the **[GNU General Public License v3.0](LICENSE)**.

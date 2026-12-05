@@ -290,7 +290,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#645]: https://github.com/FossifyOrg/Phone/issues/645
 [#696]: https://github.com/FossifyOrg/Phone/issues/696
 
-[Unreleased]: https://github.com/FossifyOrg/Phone/compare/1.11.1...HEAD
+[Unreleased]: https://github.com/sapatevaibhav/CallCanvas/compare/HEAD...HEAD
+[0.1.0]: https://github.com/sapatevaibhav/CallCanvas
 [1.11.1]: https://github.com/FossifyOrg/Phone/compare/1.11.0...1.11.1
 [1.11.0]: https://github.com/FossifyOrg/Phone/compare/1.10.0...1.11.0
 [1.10.0]: https://github.com/FossifyOrg/Phone/compare/1.9.0...1.10.0
