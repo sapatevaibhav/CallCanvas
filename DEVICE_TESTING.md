@@ -5,7 +5,7 @@ test phone, or on a daily phone only after deciding to switch the default dialer
 
 ## Setup
 
-1. Build and install the debug build: `./gradlew :app:installFossDebug`. It installs as `com.ekaai.callcanvas.debug`
+1. Build and install the debug build: `./gradlew :app:installFossDebug`. It installs as `com.callcanvas.debug`
    next to any other dialer.
 2. Open CallCanvas Debug and allow Contacts and Phone permissions.
 3. Make it the default phone app when prompted, or in Settings > Apps > Default apps > Phone app.
@@ -13,7 +13,7 @@ test phone, or on a daily phone only after deciding to switch the default dialer
 5. Watch timings and fallbacks: `adb logcat -s CallCanvas`.
 
 To undo: Settings > Apps > Default apps > Phone app, pick the previous dialer, then optionally
-`adb uninstall com.ekaai.callcanvas.debug`.
+`adb uninstall com.callcanvas.debug`.
 
 ## Acceptance scenario
 
@@ -23,7 +23,7 @@ To undo: Settings > Apps > Default apps > Phone app, pick the previous dialer, t
 | 2 | Tap Classic > Customise | Editor opens a copy; the Classic preset stays unchanged in the library |
 | 3 | Change background (Background tool), edit text, add a sticker, drag Answer to the top left and Decline to the top right | Elements move with snapping guides; undo and redo work |
 | 4 | Tap Save, then back | Library shows the design under My designs, highlighted, "1 contact"; toast "Assigned to ..." |
-| 5 | Force stop the app (`adb shell am force-stop com.ekaai.callcanvas.debug`) and reopen the contact's Custom call screen | Assignment still shown |
+| 5 | Force stop the app (`adb shell am force-stop com.callcanvas.debug`) and reopen the contact's Custom call screen | Assignment still shown |
 | 6 | Call the test phone from the saved contact, phone unlocked | The saved design appears (log: "Custom incoming screen shown after N ms") |
 | 7 | Tap the repositioned Answer | Call connects; the conventional in-call screen (mute, speaker, hold, dialpad) takes over |
 | 8 | Hang up, call again, tap Decline | Call is rejected; caller gets the usual busy or voicemail |
@@ -39,12 +39,12 @@ To undo: Settings > Apps > Default apps > Phone app, pick the previous dialer, t
 | Locked, screen on | Lock screen visible, then call | Custom design shown; answering does not require unlocking |
 | Unlocked, other app in front | Open another app, then call | Depends on "Always show incoming calls in full screen" in Settings: full screen custom design, or a heads-up notification whose tap opens it |
 | Notification actions | Pull down the heads-up notification | Answer and Decline buttons there still work |
-| Process killed | `adb shell am kill com.ekaai.callcanvas.debug`, then call | Telecom restarts the service; design still appears (first load may be slower) |
+| Process killed | `adb shell am kill com.callcanvas.debug`, then call | Telecom restarts the service; design still appears (first load may be slower) |
 | Call waiting | Be on a call, receive a second call from the assigned contact | Conventional call waiting UI is used on purpose |
 | Unknown number | Call from a number not in contacts | Standard screen, or the "all callers" design if one is set |
 | Private number | Call with caller ID hidden | Same as unknown; name shows "Private number" |
 | Deleted contact | Delete the assigned contact, call from that number | Standard screen or "all callers" design; no crash |
-| Missing image | Assign a design with an imported image, delete the file with `adb shell run-as com.ekaai.callcanvas.debug rm files/callcanvas/assets/images/*`, then call | Design shows without that image |
+| Missing image | Assign a design with an imported image, delete the file with `adb shell run-as com.callcanvas.debug rm files/callcanvas/assets/images/*`, then call | Design shows without that image |
 | TalkBack | Enable TalkBack, call with a swipe preset | Swipe control exposes separate "Answer" and "Decline" buttons; double tap works |
 | Slow load | Watch log for "skipped: timeout" | If resolution takes longer than 600 ms the standard screen is shown instead |
 

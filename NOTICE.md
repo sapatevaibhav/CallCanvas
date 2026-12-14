@@ -19,7 +19,7 @@ CallCanvas is distributed under the GNU General Public License v3.0, the same li
 
 ### 2026-12-04: M0, rebranding and typography
 
-- Application ID changed to `com.ekaai.callcanvas`, version reset to 0.1.0. Kotlin packages of the original code are
+- Application ID changed to `com.callcanvas`, version reset to 0.1.0. Kotlin packages of the original code are
   unchanged (`org.fossify.phone`). New code lives in `com.ekaai.callcanvas`.
 - New name, launcher icon, adaptive icon, Android 12+ splash, brand colour (Material Deep Purple 700) and store
   listing.

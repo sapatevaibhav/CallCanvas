@@ -2,7 +2,7 @@
 
 <img alt="CallCanvas icon" src="graphics/icon.png" width="120" />
 
-**CallCanvas** (`com.ekaai.callcanvas`, v0.1.0) is an open-source Android phone app where you design how each incoming call looks. Built on top of [Fossify Phone](https://github.com/FossifyOrg/Phone) `1.11.1`, it pairs an everyday dialer with a full visual call-screen designer and per-contact incoming call themes.
+**CallCanvas** (`com.callcanvas`, v0.1.0) is an open-source Android phone app where you design how each incoming call looks. Built on top of [Fossify Phone](https://github.com/FossifyOrg/Phone) `1.11.1`, it pairs an everyday dialer with a full visual call-screen designer and per-contact incoming call themes.
 
 ---
 

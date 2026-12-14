@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `:app:assembleFossSplitRelease` and `:app:assembleGplaySplitRelease` Gradle tasks for per-ABI split release APKs
 
 ### Changed
-- Rebranded application ID to `com.ekaai.callcanvas` (`0.1.0`) based on Fossify Phone `1.11.1`, with new launcher/store icons (`graphics/icon.png`) and default Goeist typography
+- Rebranded application ID to `com.callcanvas` (`0.1.0`) based on Fossify Phone `1.11.1`, with new launcher/store icons (`graphics/icon.png`) and default Goeist typography
 - Reordered main navigation tabs to **Call history → Favourites → Contacts → Screens** and placed **My designs** above presets
 - Upgraded `DesignLibraryActivity` popup menu with outlined vector icons
 

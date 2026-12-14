@@ -7,7 +7,7 @@ replaces the `org.fossify:commons` binary.
 
 ## Why it is vendored
 
-Commons gates first-party behaviour on `org.fossify.*` package names. With the `com.ekaai.callcanvas` application ID
+Commons gates first-party behaviour on `org.fossify.*` package names. With the `com.callcanvas` application ID
 the published library would:
 
 - report the app as the default dialer even when it is not, so the dialer role is never requested and blocked

@@ -16,7 +16,7 @@ Last updated: 2026-12-05
 
 ## Current state
 
-The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.ekaai.callcanvas`, version `0.1.0`, `versionCode 1`, hosted at `https://github.com/sapatevaibhav/CallCanvas`). The home tabs are ordered **Call history → Favourites → Contacts → Screens**. Sprint 1 + polish added a call screen designer (`callcanvas.db`), 5 presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), a visual editor (`EditorState` with 100-step undo/redo and element duplication), multi-format media (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), optional GIF-free online sticker search (`StickerAPI`), freehand drawing, contact-specific & default "all callers" screen assignment, Android 12+ `Notification.CallStyle.forIncomingCall` notifications, custom `AboutActivity` with `contact@ekaai.tech` issue reporting, and signed `fossRelease` / `gplayRelease` / split release builds.
+The app is Fossify Phone 1.11.1 rebranded as CallCanvas (`com.callcanvas`, version `0.1.0`, `versionCode 1`, hosted at `https://github.com/sapatevaibhav/CallCanvas`). The home tabs are ordered **Call history → Favourites → Contacts → Screens**. Sprint 1 + polish added a call screen designer (`callcanvas.db`), 5 presets (*Classic*, *Slide*, *Rise*, *Minimal*, *Stack*), a visual editor (`EditorState` with 100-step undo/redo and element duplication), multi-format media (`PNG`, `JPEG`, static/animated `WebP`, `GIF`, `BMP`, `HEIC`/`HEIF`, `AVIF`), optional GIF-free online sticker search (`StickerAPI`), freehand drawing, contact-specific & default "all callers" screen assignment, Android 12+ `Notification.CallStyle.forIncomingCall` notifications, custom `AboutActivity` with `contact@ekaai.tech` issue reporting, and signed `fossRelease` / `gplayRelease` / split release builds.
 
 ## Sprint 1 architecture (M2 to M5)
 
@@ -87,7 +87,7 @@ Key behaviours:
 
 ## Important decisions
 
-- **Application ID changed, Kotlin namespace kept.** `applicationId` is `com.ekaai.callcanvas`. The R/BuildConfig
+- **Application ID changed, Kotlin namespace kept.** `applicationId` is `com.callcanvas`. The R/BuildConfig
   namespace and Kotlin packages stay `org.fossify.phone` (`APP_NAMESPACE` in `gradle.properties`) so upstream fixes
   merge cleanly. New CallCanvas code goes in `com.ekaai.callcanvas`.
 - **Fossify Commons is vendored** in `third_party/fossify-commons` as a composite build. The published library checks
@@ -98,7 +98,7 @@ Key behaviours:
   font, which Commons applies to inflated views, toolbars, dialogs and Compose screens. A theme attribute alone would
   be overridden by Material 3 text appearances and by Commons' runtime theme switching. Text weights from text
   appearances are preserved. Users can still pick the system font, monospace or a custom file.
-- **Launcher icon aliases use fully qualified names** (`com.ekaai.callcanvas.activities.SplashActivity.*`) because
+- **Launcher icon aliases use fully qualified names** (`com.callcanvas.activities.SplashActivity.*`) because
   Commons derives them from the application ID. Deep Purple is the default icon colour.
 
 ## Sprint 1 definition of done

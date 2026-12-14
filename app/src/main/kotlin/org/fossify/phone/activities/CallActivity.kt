@@ -43,7 +43,7 @@ import kotlin.math.min
 
 class CallActivity : SimpleActivity() {
     companion object {
-        const val ACTION_ACCEPT_CALL = "com.ekaai.callcanvas.action.ACCEPT_CALL"
+        const val ACTION_ACCEPT_CALL = "com.callcanvas.action.ACCEPT_CALL"
 
         fun getStartIntent(context: Context): Intent {
             val openAppIntent = Intent(context, CallActivity::class.java)
