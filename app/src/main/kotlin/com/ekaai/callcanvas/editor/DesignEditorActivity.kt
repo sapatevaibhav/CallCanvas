@@ -307,6 +307,9 @@ class DesignEditorActivity : SimpleActivity(), EditorHost, EditorCanvasView.List
                 item(R.drawable.cc_ic_swipe_vertical, R.string.cc_tool_swipe_vertical) {
                     add { factory.swipe(SwipeOrientation.VERTICAL) }
                 },
+                item(R.drawable.cc_ic_swipe_radial, R.string.cc_tool_swipe_radial) {
+                    add { factory.swipe(SwipeOrientation.RADIAL) }
+                },
             ),
         )
     }

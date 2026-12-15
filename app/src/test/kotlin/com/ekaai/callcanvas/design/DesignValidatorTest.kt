@@ -153,4 +153,20 @@ class DesignValidatorTest {
         val el = DesignValidator().validate(doc(small, answer, reject)).document.element("t")!!
         assertEquals(0.03f, el.frame.width, 1e-6f)
     }
+
+    @Test
+    fun radialSwipeProvidesBothActionsAndEnforcesMinSize() {
+        val tinyRadial = DesignElement(
+            "rad",
+            Frame.centered(0.5f, 0.7f, 0.1f, 0.05f),
+            ElementContent.SwipeControl(SwipeOrientation.RADIAL),
+        )
+        val result = DesignValidator().validate(doc(tinyRadial))
+        assertTrue(DesignValidator.canAnswer(result.document.elements))
+        assertTrue(DesignValidator.canReject(result.document.elements))
+        val frame = result.document.element("rad")!!.frame
+        assertEquals(DesignValidator.MIN_SWIPE_SIZE_RADIAL_W, frame.width, 1e-6f)
+        assertEquals(DesignValidator.MIN_SWIPE_SIZE_RADIAL_H, frame.height, 1e-6f)
+        assertTrue(IssueType.CONTROL_TOO_SMALL in issues(result))
+    }
 }

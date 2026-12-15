@@ -88,12 +88,12 @@ sealed class ElementContent {
         override val isCallControl get() = true
     }
 
-    /** Draggable handle on a track. Swiping towards one end answers, towards the other end rejects. */
+    /** Draggable handle on a track or 360° pad. Swiping towards one end answers, towards the other end rejects. */
     @Serializable
     @SerialName("swipe")
     data class SwipeControl(
         val orientation: SwipeOrientation = SwipeOrientation.HORIZONTAL,
-        /** If true, swiping to the end (right or up) answers, otherwise it rejects. */
+        /** If true, swiping to the end (right, up, or top/right) answers, otherwise it rejects. */
         val answerAtEnd: Boolean = true,
         val trackColor: Int = 0x33FFFFFF,
         val handleColor: Int = 0xFFFFFFFF.toInt(),
@@ -106,6 +106,10 @@ sealed class ElementContent {
         val rejectIcon: String = IconIds.CALL_END,
         /** Fraction of the track length the handle must travel to trigger an action. */
         val threshold: Float = 0.75f,
+        /** Optional outer ring around the handle (transparent = none). */
+        val handleRingColor: Int = 0x00000000,
+        /** Optional answer/reject accent arcs at the ends of a horizontal pill track. */
+        val endArcs: Boolean = false,
     ) : ElementContent() {
         override val isCallControl get() = true
     }
@@ -113,7 +117,7 @@ sealed class ElementContent {
 
 enum class CallAction { ANSWER, REJECT }
 
-enum class SwipeOrientation { HORIZONTAL, VERTICAL }
+enum class SwipeOrientation { HORIZONTAL, VERTICAL, RADIAL }
 
 enum class PhotoShape { CIRCLE, ROUNDED, SQUARE }
 

@@ -4,6 +4,8 @@
     <string name="cc_decline">Decline</string>
     <string name="cc_swipe_horizontal_description">Incoming call. Swipe the handle right or left to answer or decline</string>
     <string name="cc_swipe_vertical_description">Incoming call. Swipe the handle up or down to answer or decline</string>
+    <string name="cc_swipe_radial_description">Incoming call. Swipe the handle up or right to answer, down or left to decline</string>
+    <string name="cc_ad">Ad</string>
     <string name="cc_private_number">Private number</string>
     <string name="cc_call_screens">Call screens</string>
     <string name="cc_custom_call_screen">Custom call screen</string>
@@ -23,6 +25,8 @@
     <string name="cc_answer_left">Left answers</string>
     <string name="cc_answer_right">Right answers</string>
     <string name="cc_answer_up">Up answers</string>
+    <string name="cc_answer_top_right">Top / right answers</string>
+    <string name="cc_answer_down_left">Down / left answers</string>
     <string name="cc_answer_icon">Answer icon</string>
     <string name="cc_arrange">Arrange</string>
     <string name="cc_assigned_to">Assigned to %s</string>
@@ -217,4 +221,6 @@
     <string name="cc_call_controls">Call controls</string>
     <string name="cc_tool_swipe_horizontal">Swipe left or right</string>
     <string name="cc_tool_swipe_vertical">Swipe up or down</string>
+    <string name="cc_tool_swipe_radial">360° swipe</string>
+    <string name="cc_radial_360">360°</string>
 </resources>

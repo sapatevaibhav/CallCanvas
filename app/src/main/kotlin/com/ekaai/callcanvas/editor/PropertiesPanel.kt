@@ -414,13 +414,13 @@ class PropertiesPanel(private val context: Context, private val host: EditorHost
             listOf(
                 str(R.string.cc_horizontal) to SwipeOrientation.HORIZONTAL,
                 str(R.string.cc_vertical) to SwipeOrientation.VERTICAL,
+                str(R.string.cc_radial_360) to SwipeOrientation.RADIAL,
             ),
             c.orientation,
         ) { v ->
             edit(id) { el ->
                 val sc = el.content as ElementContent.SwipeControl
                 if (sc.orientation == v) return@edit el
-                // Swap the frame's width and height in pixels so the track turns around its centre.
                 val f = el.frame
                 val aspect = state.document.canvas.aspectRatio
                 el.copy(
@@ -429,9 +429,11 @@ class PropertiesPanel(private val context: Context, private val host: EditorHost
                 )
             }
         }
-        val horizontal = c.orientation == SwipeOrientation.HORIZONTAL
-        val endLabel = if (horizontal) R.string.cc_answer_right else R.string.cc_answer_up
-        val startLabel = if (horizontal) R.string.cc_answer_left else R.string.cc_answer_down
+        val (endLabel, startLabel) = when (c.orientation) {
+            SwipeOrientation.HORIZONTAL -> R.string.cc_answer_right to R.string.cc_answer_left
+            SwipeOrientation.VERTICAL -> R.string.cc_answer_up to R.string.cc_answer_down
+            SwipeOrientation.RADIAL -> R.string.cc_answer_top_right to R.string.cc_answer_down_left
+        }
         ui.chips(
             str(R.string.cc_answer_direction),
             listOf(str(endLabel) to true, str(startLabel) to false),
@@ -556,11 +558,24 @@ class PropertiesPanel(private val context: Context, private val host: EditorHost
         private const val DEFAULT_SHADOW = 0x80000000.toInt()
     }
 
-    /** Turns the track around its centre, keeping the minimum control size for the new orientation. */
+    /** Turns or resizes the control around its centre, keeping the minimum control size for the new orientation. */
     private fun swappedSwipeFrame(f: Frame, aspect: Float, orientation: SwipeOrientation): Frame {
         val (minW, minH) = DesignValidator.minControlSize(ElementContent.SwipeControl(orientation)) ?: (0f to 0f)
-        val width = maxOf(f.height / aspect, minW)
-        val height = maxOf(f.width * aspect, minH)
-        return Frame.centered(f.centerX, f.centerY, width, height, f.rotation)
+        return when (orientation) {
+            SwipeOrientation.RADIAL -> {
+                val side = maxOf(f.width, f.height / aspect, minW).coerceAtMost(0.9f)
+                Frame.centered(f.centerX, f.centerY, side, maxOf(side * aspect, minH), f.rotation)
+            }
+            SwipeOrientation.HORIZONTAL -> {
+                val width = maxOf(f.height / aspect, minW)
+                val height = maxOf(minOf(f.width * aspect, 0.14f), minH)
+                Frame.centered(f.centerX, f.centerY, width, height, f.rotation)
+            }
+            SwipeOrientation.VERTICAL -> {
+                val width = maxOf(minOf(f.height / aspect, 0.28f), minW)
+                val height = maxOf(f.width * aspect, minH)
+                Frame.centered(f.centerX, f.centerY, width, height, f.rotation)
+            }
+        }
     }
 }

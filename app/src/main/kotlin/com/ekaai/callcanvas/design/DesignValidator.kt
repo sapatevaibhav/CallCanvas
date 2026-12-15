@@ -297,14 +297,16 @@ class DesignValidator(private val assetExists: (String) -> Boolean = { true }) {
         const val MIN_CONTROL_HEIGHT = 0.075f
         const val MIN_SWIPE_LENGTH_H = 0.5f
         const val MIN_SWIPE_LENGTH_V = 0.22f
+        const val MIN_SWIPE_SIZE_RADIAL_W = 0.32f
+        const val MIN_SWIPE_SIZE_RADIAL_H = 0.15f
 
         /** Width and height minimum for a call control, or null for decorative content. */
         fun minControlSize(content: ElementContent): Pair<Float, Float>? = when (content) {
             is ElementContent.CallButton -> MIN_CONTROL_WIDTH to MIN_CONTROL_HEIGHT
-            is ElementContent.SwipeControl -> if (content.orientation == SwipeOrientation.HORIZONTAL) {
-                MIN_SWIPE_LENGTH_H to MIN_CONTROL_HEIGHT
-            } else {
-                MIN_CONTROL_WIDTH to MIN_SWIPE_LENGTH_V
+            is ElementContent.SwipeControl -> when (content.orientation) {
+                SwipeOrientation.HORIZONTAL -> MIN_SWIPE_LENGTH_H to MIN_CONTROL_HEIGHT
+                SwipeOrientation.VERTICAL -> MIN_CONTROL_WIDTH to MIN_SWIPE_LENGTH_V
+                SwipeOrientation.RADIAL -> MIN_SWIPE_SIZE_RADIAL_W to MIN_SWIPE_SIZE_RADIAL_H
             }
             else -> null
         }

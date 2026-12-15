@@ -23,6 +23,7 @@ import com.ekaai.callcanvas.data.AssetEntity
 import com.ekaai.callcanvas.design.CallAction
 import com.ekaai.callcanvas.design.DesignElement
 import com.ekaai.callcanvas.design.ElementContent
+import com.ekaai.callcanvas.design.SwipeOrientation
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
@@ -96,7 +97,7 @@ fun elementLabel(activity: Activity, element: DesignElement): String {
     return activity.getString(label)
 }
 
-private fun iconFor(element: DesignElement) = when (element.content) {
+private fun iconFor(element: DesignElement) = when (val c = element.content) {
     is ElementContent.Text, is ElementContent.CallerName, is ElementContent.PhoneNumber -> R.drawable.cc_ic_text
     is ElementContent.ContactPhoto -> R.drawable.cc_ic_person_card
     is ElementContent.Image -> R.drawable.cc_ic_image
@@ -104,7 +105,11 @@ private fun iconFor(element: DesignElement) = when (element.content) {
     is ElementContent.Drawing -> R.drawable.cc_ic_brush
     is ElementContent.Shape -> R.drawable.cc_ic_shapes
     is ElementContent.CallButton -> R.drawable.cc_ic_call
-    is ElementContent.SwipeControl -> R.drawable.cc_ic_swipe
+    is ElementContent.SwipeControl -> if (c.orientation == SwipeOrientation.RADIAL) {
+        R.drawable.cc_ic_swipe_radial
+    } else {
+        R.drawable.cc_ic_swipe
+    }
 }
 
 /** Layer list, top layer first. Drag the handle to reorder. */

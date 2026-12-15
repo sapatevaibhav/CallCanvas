@@ -53,6 +53,15 @@ class DesignJsonTest {
                 locked = true,
                 opacity = 0.5f,
             ),
+            DesignElement(
+                "rad",
+                Frame(0.1f, 0.5f, 0.7f, 0.35f),
+                ElementContent.SwipeControl(
+                    SwipeOrientation.RADIAL,
+                    handleRingColor = 0xFFFFFFFF.toInt(),
+                    endArcs = true,
+                ),
+            ),
         ),
     )
 

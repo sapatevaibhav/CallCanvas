@@ -17,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.ekaai.callcanvas.ads.LibraryAdSlot
 import com.ekaai.callcanvas.assets.AssetRepository
 import com.ekaai.callcanvas.contacts.CallCanvasPrefs
 import com.ekaai.callcanvas.contacts.contactRefFor
@@ -149,6 +150,7 @@ class DesignLibraryController(
                 add(LibraryItem.Header(activity.getString(R.string.cc_create_new)))
                 if (query.isEmpty()) add(LibraryItem.Blank)
                 addAll(presetItems)
+                if (query.isEmpty() && LibraryAdSlot.isEnabled) add(LibraryItem.Ad)
             }
         }
         adapter.items = items

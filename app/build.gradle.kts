@@ -180,6 +180,7 @@ dependencies {
     implementation(libs.eventbus)
     implementation(libs.libphonenumber)
     implementation(libs.geocoder)
+    "gplayImplementation"(libs.play.services.ads)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
 

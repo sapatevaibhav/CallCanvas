@@ -15,6 +15,7 @@ import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.ekaai.callcanvas.ads.LibraryAdSlot
 import com.ekaai.callcanvas.design.DesignDocument
 import com.ekaai.callcanvas.render.CallScreenView
 import com.ekaai.callcanvas.render.DynamicValues
@@ -34,6 +35,7 @@ sealed class LibraryItem {
         val onRemove: (() -> Unit)?,
     ) : LibraryItem()
     data object Blank : LibraryItem()
+    data object Ad : LibraryItem()
     data class Design(
         val document: DesignDocument,
         val assets: RenderAssets,
@@ -68,6 +70,7 @@ class DesignLibraryAdapter(
         is LibraryItem.Header -> TYPE_HEADER
         is LibraryItem.ContactCard -> TYPE_CONTACT
         LibraryItem.Blank -> TYPE_BLANK
+        LibraryItem.Ad -> TYPE_AD
         is LibraryItem.Design -> TYPE_DESIGN
     }
 
@@ -124,6 +127,8 @@ class DesignLibraryAdapter(
                 val title = holder.itemView.context.getString(R.string.cc_blank_canvas)
                 bindCard(holder.itemView, null, title, "", false) { onBlank() }
             }
+
+            LibraryItem.Ad -> bindAdCard(holder.itemView)
 
             is LibraryItem.Design -> bindCard(
                 holder.itemView,
@@ -188,18 +193,7 @@ class DesignLibraryAdapter(
         root.setOnClickListener { onClick() }
         root.contentDescription = listOf(title, subtitle).filter { it.isNotEmpty() }.joinToString(", ")
 
-        frame.removeAllViews()
-        val radius = dp(context, CARD_RADIUS_DP).toFloat()
-        frame.background = GradientDrawable().apply {
-            cornerRadius = radius
-            val stroke = dp(context, if (highlighted) HIGHLIGHT_STROKE_DP else 1)
-            setStroke(stroke, if (highlighted) accentColor else ColorUtils.setAlphaComponent(textColor, OUTLINE_ALPHA))
-        }
-        frame.clipToOutline = true
-        frame.outlineProvider = object : ViewOutlineProvider() {
-            override fun getOutline(view: View, outline: Outline) =
-                outline.setRoundRect(0, 0, view.width, view.height, radius)
-        }
+        styleCardFrame(frame, highlighted)
 
         val fill = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         if (item == null) {
@@ -223,6 +217,34 @@ class DesignLibraryAdapter(
         screen.render(item.document, cardValues, item.assets, RenderMode.THUMBNAIL)
     }
 
+    private fun bindAdCard(root: View) {
+        val context = root.context
+        val frame = root.findViewById<FrameLayout>(R.id.cc_card_frame)
+        root.findViewById<TextView>(R.id.cc_card_title).setText(R.string.cc_ad)
+        root.findViewById<TextView>(R.id.cc_card_subtitle).visibility = View.GONE
+        root.setOnClickListener(null)
+        root.isClickable = false
+        root.contentDescription = context.getString(R.string.cc_ad)
+        styleCardFrame(frame, highlighted = false)
+        LibraryAdSlot.bindAdCard(frame, textColor, accentColor)
+    }
+
+    private fun styleCardFrame(frame: FrameLayout, highlighted: Boolean) {
+        val context = frame.context
+        frame.removeAllViews()
+        val radius = dp(context, CARD_RADIUS_DP).toFloat()
+        frame.background = GradientDrawable().apply {
+            cornerRadius = radius
+            val stroke = dp(context, if (highlighted) HIGHLIGHT_STROKE_DP else 1)
+            setStroke(stroke, if (highlighted) accentColor else ColorUtils.setAlphaComponent(textColor, OUTLINE_ALPHA))
+        }
+        frame.clipToOutline = true
+        frame.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) =
+                outline.setRoundRect(0, 0, view.width, view.height, radius)
+        }
+    }
+
     /** Keeps thumbnails at the phone's aspect ratio. */
     private class AspectFrameLayout(context: Context, private val aspect: Float) : FrameLayout(context) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -232,13 +254,12 @@ class DesignLibraryAdapter(
         }
     }
 
-    private fun dp(context: Context, value: Int) = (value * context.resources.displayMetrics.density).roundToInt()
-
     companion object {
         private const val TYPE_HEADER = 0
         private const val TYPE_CONTACT = 1
         private const val TYPE_BLANK = 2
         private const val TYPE_DESIGN = 3
+        private const val TYPE_AD = 4
         private const val TITLE_TEXT_SP = 20f
         private const val BODY_TEXT_SP = 14f
         private const val SMALL_TEXT_SP = 13f
@@ -257,3 +278,5 @@ class DesignLibraryAdapter(
         private const val OUTLINE_ALPHA = 0x40
     }
 }
+
+private fun dp(context: Context, value: Int) = (value * context.resources.displayMetrics.density).roundToInt()

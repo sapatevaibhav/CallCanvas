@@ -171,6 +171,41 @@ class CallScreenRendererTest {
     }
 
     @Test
+    fun radialSwipeTopRightAnswersDownLeftRejects() {
+        val preset = PresetLibrary.get(PresetLibrary.ORBIT)!!
+        val cases = listOf(
+            Triple(0f, -1f, CallAction.ANSWER),
+            Triple(1f, 0f, CallAction.ANSWER),
+            Triple(0f, 1f, CallAction.REJECT),
+            Triple(-1f, 0f, CallAction.REJECT),
+        )
+        cases.forEach { (dx, dy, expected) ->
+            val actions = mutableListOf<CallAction>()
+            val view = render(preset, actions = actions)
+            val control = view.viewFor("swipe")!!
+            val cx = control.left + control.width / 2f
+            val cy = control.top + control.height / 2f
+            val r = minOf(control.width, control.height) / 2f
+            swipe(view, cx, cy, cx + dx * r, cy + dy * r)
+            assertEquals(listOf(expected), actions)
+        }
+    }
+
+    @Test
+    fun oldPresetLeftAnswersRightRejects() {
+        val preset = PresetLibrary.get(PresetLibrary.OLD)!!
+        listOf(-1f to CallAction.ANSWER, 1f to CallAction.REJECT).forEach { (direction, expected) ->
+            val actions = mutableListOf<CallAction>()
+            val view = render(preset, actions = actions)
+            val control = view.viewFor("swipe") as SwipeControlView
+            val cx = control.left + control.width / 2f
+            val cy = control.top + control.height / 2f
+            swipe(view, cx, cy, cx + direction * control.width / 2f, cy)
+            assertEquals(listOf(expected), actions)
+        }
+    }
+
+    @Test
     fun incompleteAndOffHandleSwipesDoNothing() {
         val actions = mutableListOf<CallAction>()
         val view = render(PresetLibrary.get(PresetLibrary.SLIDE)!!, actions = actions)

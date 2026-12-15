@@ -68,6 +68,10 @@ class ElementFactory(private val canvasAspect: Float) {
             Frame.centered(0.5f, 0.75f, 0.24f, 0.3f),
             ElementContent.SwipeControl(orientation),
         )
+        SwipeOrientation.RADIAL -> element(
+            square(0.5f, 0.76f, 0.72f),
+            ElementContent.SwipeControl(orientation, showHints = false),
+        )
     }
 
     /** Fits an image of [aspect] (width / height) into [maxWidth] of the canvas. */

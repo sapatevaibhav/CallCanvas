@@ -105,3 +105,80 @@ class SwipeTrackerTest {
         assertNull(t.up())
     }
 }
+
+class RadialSwipeTrackerTest {
+    private fun tracker(answerAtEnd: Boolean = true) =
+        RadialSwipeTracker(
+            travel = 300f,
+            handleRadius = 60f,
+            threshold = 0.75f,
+            answerAtEnd = answerAtEnd,
+        )
+
+    private fun RadialSwipeTracker.drag(toX: Float, toY: Float): CallAction? {
+        assertTrue(down(0f, 0f))
+        val steps = 15
+        for (i in 1..steps) {
+            move(toX * i / steps, toY * i / steps)
+        }
+        return up()
+    }
+
+    @Test
+    fun topAndRightSwipesAnswer() {
+        assertEquals(CallAction.ANSWER, tracker().drag(0f, 300f))
+        assertEquals(CallAction.ANSWER, tracker().drag(300f, 0f))
+        assertEquals(CallAction.ANSWER, tracker().drag(220f, 220f))
+    }
+
+    @Test
+    fun downAndLeftSwipesReject() {
+        assertEquals(CallAction.REJECT, tracker().drag(0f, -300f))
+        assertEquals(CallAction.REJECT, tracker().drag(-300f, 0f))
+        assertEquals(CallAction.REJECT, tracker().drag(-220f, -220f))
+    }
+
+    @Test
+    fun directionsCanBeSwapped() {
+        assertEquals(CallAction.REJECT, tracker(answerAtEnd = false).drag(0f, 300f))
+        assertEquals(CallAction.REJECT, tracker(answerAtEnd = false).drag(300f, 0f))
+        assertEquals(CallAction.ANSWER, tracker(answerAtEnd = false).drag(0f, -300f))
+        assertEquals(CallAction.ANSWER, tracker(answerAtEnd = false).drag(-300f, 0f))
+    }
+
+    @Test
+    fun incompleteSwipeSpringsBack() {
+        val t = tracker()
+        assertNull(t.drag(0f, 200f))
+        assertEquals(0f, t.progress, 0f)
+        assertEquals(0f, t.offsetX, 0f)
+        assertEquals(0f, t.offsetY, 0f)
+    }
+
+    @Test
+    fun thresholdIsInclusive() = assertEquals(CallAction.ANSWER, tracker().drag(0f, 225f))
+
+    @Test
+    fun touchOutsideHandleIsIgnored() {
+        val t = tracker()
+        assertFalse(t.down(120f, 0f))
+        t.move(300f, 0f)
+        assertNull(t.up())
+    }
+
+    @Test
+    fun cancelResetsOffsets() {
+        val t = tracker()
+        t.down(0f, 0f)
+        t.move(280f, 20f)
+        t.cancel()
+        assertNull(t.up())
+        assertEquals(0f, t.progress, 0f)
+    }
+
+    @Test
+    fun neutralAntiDiagonalDoesNotTrigger() {
+        assertNull(tracker().drag(-250f, 250f))
+        assertNull(tracker().drag(250f, -250f))
+    }
+}

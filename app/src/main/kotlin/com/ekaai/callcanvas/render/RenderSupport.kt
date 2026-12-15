@@ -51,6 +51,8 @@ data class DynamicValues(
             PresetLibrary.RISE -> SAMPLE.copy(callerName = "My world (dad)")
             PresetLibrary.MINIMAL -> SAMPLE.copy(callerName = "Crush 💩🤡")
             PresetLibrary.STACK -> SAMPLE.copy(callerName = "Anju❤️")
+            PresetLibrary.ORBIT -> SAMPLE.copy(callerName = "Mladen Hoyss")
+            PresetLibrary.OLD -> SAMPLE.copy(callerName = "Home")
             else -> SAMPLE
         }
     }

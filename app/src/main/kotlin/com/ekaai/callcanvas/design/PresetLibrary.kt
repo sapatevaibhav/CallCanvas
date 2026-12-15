@@ -14,30 +14,19 @@ object PresetLibrary {
     const val RISE = "preset_rise"
     const val MINIMAL = "preset_minimal"
     const val STACK = "preset_stack"
+    const val ORBIT = "preset_orbit"
+    const val OLD = "preset_old"
 
-    private const val REF_ASPECT = 9f / 19.5f
     private const val WHITE = 0xFFFFFFFF.toInt()
+    private const val BLACK = 0xFF000000.toInt()
 
-    val all: List<DesignDocument> by lazy { listOf(classic(), slide(), rise(), minimal(), stack()) }
+    val all: List<DesignDocument> by lazy {
+        listOf(classic(), slide(), rise(), minimal(), stack(), orbit(), old())
+    }
 
     fun isPreset(id: String) = id.startsWith(PREFIX)
 
     fun get(id: String) = all.firstOrNull { it.id == id }
-
-    /** Frame that is square on the reference canvas. */
-    private fun square(cx: Float, cy: Float, width: Float) = Frame.centered(cx, cy, width, width * REF_ASPECT)
-
-    private fun el(id: String, frame: Frame, content: ElementContent, opacity: Float = 1f) =
-        DesignElement(id = id, frame = frame, content = content, opacity = opacity)
-
-    private fun text(
-        size: Float,
-        color: Int = WHITE,
-        weight: Int = 400,
-        align: TextAlign = TextAlign.CENTER,
-        spacing: Float = 0f,
-    ) =
-        TextStyle(size = size, color = color, weight = weight, align = align, letterSpacing = spacing)
 
     private fun classic() = DesignDocument(
         id = CLASSIC,
@@ -300,4 +289,129 @@ object PresetLibrary {
             ),
         ),
     )
+
+    private fun orbit() = DesignDocument(
+        id = ORBIT,
+        name = "Orbit",
+        background = Background.Solid(BLACK),
+        elements = listOf(
+            el(
+                "photo",
+                Frame(0f, 0f, 1f, 0.52f),
+                ElementContent.ContactPhoto(PhotoShape.SQUARE, placeholderColor = 0xFF2B2B2B.toInt()),
+            ),
+            el(
+                "fade",
+                Frame(0f, 0.28f, 1f, 0.25f),
+                ElementContent.Shape(ShapeKind.RECT, fillColor = 0x00000000, fillColor2 = BLACK),
+            ),
+            el(
+                "name",
+                Frame(0.06f, 0.355f, 0.88f, 0.115f),
+                ElementContent.CallerName(
+                    text(0.088f, WHITE, weight = 700, spacing = 0.08f).copy(
+                        font = FontFamilyId.MONOSPACE,
+                        allCaps = true,
+                        lineHeight = 1.1f,
+                    ),
+                ),
+            ),
+            el(
+                "status_pill",
+                Frame.centered(0.5f, 0.505f, 0.28f, 0.036f),
+                ElementContent.Shape(ShapeKind.ROUNDED_RECT, fillColor = 0xFFD71921.toInt(), cornerRadius = 0.5f),
+            ),
+            el(
+                "status",
+                Frame.centered(0.5f, 0.505f, 0.26f, 0.032f),
+                ElementContent.Text("is calling...", text(0.034f, WHITE, weight = 500)),
+            ),
+            el(
+                "number",
+                Frame(0.1f, 0.54f, 0.8f, 0.03f),
+                ElementContent.PhoneNumber(text(0.035f, 0x99FFFFFF.toInt())),
+            ),
+            el(
+                "swipe",
+                square(0.5f, 0.775f, 0.76f),
+                ElementContent.SwipeControl(
+                    SwipeOrientation.RADIAL,
+                    trackColor = 0x18FFFFFF,
+                    handleColor = WHITE,
+                    handleIconColor = 0xFF141414.toInt(),
+                    showHints = false,
+                ),
+            ),
+        ),
+    )
+
+    private fun old() = DesignDocument(
+        id = OLD,
+        name = "Old",
+        background = Background.Gradient(
+            listOf(0xFF150E1E.toInt(), 0xFF0B0711.toInt(), BLACK),
+            angle = 90f,
+        ),
+        elements = listOf(
+            el(
+                "photo",
+                Frame(0f, 0.04f, 1f, 0.68f),
+                ElementContent.ContactPhoto(PhotoShape.SQUARE, placeholderColor = 0xFF181122.toInt()),
+            ),
+            el(
+                "fade",
+                Frame(0f, 0.46f, 1f, 0.27f),
+                ElementContent.Shape(ShapeKind.RECT, fillColor = 0x00000000, fillColor2 = BLACK),
+            ),
+            el(
+                "name",
+                Frame(0.055f, 0.675f, 0.89f, 0.06f),
+                ElementContent.CallerName(text(0.075f, WHITE, weight = 600, align = TextAlign.START)),
+            ),
+            el(
+                "status",
+                Frame(0.055f, 0.74f, 0.6f, 0.035f),
+                ElementContent.Text(
+                    "Incoming Call",
+                    text(0.042f, 0xE6FFFFFF.toInt(), weight = 400, align = TextAlign.START),
+                ),
+            ),
+            el(
+                "number",
+                Frame(0.055f, 0.78f, 0.89f, 0.03f),
+                ElementContent.PhoneNumber(text(0.036f, 0x99FFFFFF.toInt(), align = TextAlign.START)),
+            ),
+            el(
+                "swipe",
+                Frame(0.045f, 0.845f, 0.91f, 0.092f),
+                ElementContent.SwipeControl(
+                    SwipeOrientation.HORIZONTAL,
+                    answerAtEnd = false,
+                    trackColor = 0xFF141414.toInt(),
+                    handleColor = 0xFF787878.toInt(),
+                    handleIconColor = 0x00000000,
+                    answerColor = 0xFF00C853.toInt(),
+                    rejectColor = 0xFFE53935.toInt(),
+                    showHints = true,
+                    handleRingColor = 0xE6FFFFFF.toInt(),
+                    endArcs = true,
+                ),
+            ),
+        ),
+    )
 }
+
+/** Frame that is square on the reference canvas. */
+private fun square(cx: Float, cy: Float, width: Float) =
+    Frame.centered(cx, cy, width, width * (9f / 19.5f))
+
+private fun el(id: String, frame: Frame, content: ElementContent, opacity: Float = 1f) =
+    DesignElement(id = id, frame = frame, content = content, opacity = opacity)
+
+private fun text(
+    size: Float,
+    color: Int = 0xFFFFFFFF.toInt(),
+    weight: Int = 400,
+    align: TextAlign = TextAlign.CENTER,
+    spacing: Float = 0f,
+) = TextStyle(size = size, color = color, weight = weight, align = align, letterSpacing = spacing)
