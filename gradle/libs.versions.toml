@@ -5,7 +5,7 @@ kotlin = "2.4.20"
 kotlinxSerializationJson = "1.11.0"
 #KSP and Room (Room runtime comes from Commons)
 ksp = "2.3.10"
-room = "2.8.4"
+room = "2.8.5"
 junit = "4.13.2"
 #Detekt
 detekt = "1.23.8"
